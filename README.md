@@ -47,3 +47,17 @@ node tests/browser.mjs
 ```
 
 See [demo and sample inputs](DEMO.md), [design and limitations](DECISIONS.md) and [GitHub, Railway and Vercel commands](DEPLOY.md). No live deployment yet.
+
+## Reliability checks
+
+The CI workflow runs the API, browser, billing and provider simulation tests without an API key. Run the live comparison only against a local demo configured with Gemini at port 8000 and the frontend at port 8080. It uses API quota, creates synthetic conversations and replaces the result JSON files. Baseline files under evals/baseline remain unchanged.
+
+```powershell
+node tests/pearl-hard.mjs
+node tests/pearl-repeat.mjs
+node tests/pearl-extra.mjs
+node tests/check-citations.mjs
+node tests/score-pearl.mjs
+```
+
+The score checks facts, callback behavior and languages. Review the actual answers and evidence before making release decisions. See [evaluation](PEARL-EVALUATION.md).
