@@ -39,5 +39,5 @@ for(const [id,question] of cases){
   console.log(id,response.status,callback?'callback':'answered',Date.now()-start)
  }catch(e){results.push({id,question,error:e.message})}
  writeFileSync('pearl-results.json',JSON.stringify(results,null,2))
- await new Promise(resolve=>setTimeout(resolve,Math.max(500,3000-(Date.now()-start))))
+ await new Promise(resolve=>setTimeout(resolve,Math.max(500,7200-(Date.now()-start))))
 }

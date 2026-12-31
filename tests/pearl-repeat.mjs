@@ -1,4 +1,5 @@
 import {writeFileSync,readFileSync} from 'node:fs'
+await new Promise(r=>setTimeout(r,60000))
 const original=JSON.parse(readFileSync('pearl-results.json','utf8'))
 const results=[]
 for(const id of ['hindi','credit','hindi','credit','hindi']){
@@ -9,5 +10,5 @@ for(const id of ['hindi','credit','hindi','credit','hindi']){
  results.push({id,question,status:r.status,answer,sources,callback,ms:Date.now()-start})
  writeFileSync('pearl-repeat.json',JSON.stringify(results,null,2))
  console.log(answer)
- await new Promise(r=>setTimeout(r,2600))
+ await new Promise(r=>setTimeout(r,7200))
 }

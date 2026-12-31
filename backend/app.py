@@ -11,11 +11,12 @@ from uuid import UUID, uuid4
 
 import psycopg
 from psycopg.rows import dict_row
+from psycopg.types.json import Jsonb
 from fastapi import FastAPI, Header, Depends, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 
-from indexer import SITE, MODEL, answer, index
+from indexer import SITE, MODEL, INDEX_VERSION, answer, index
 
 TOKEN = os.environ["ADMIN_TOKEN"].strip()
 if len(TOKEN) < 12:
@@ -59,8 +60,9 @@ async def lifespan(app):
         ALTER TABLE chunks ADD COLUMN IF NOT EXISTS anchor text DEFAULT '';
         ALTER TABLE messages ADD COLUMN IF NOT EXISTS sources text[];
         ALTER TABLE messages ADD COLUMN IF NOT EXISTS needs_callback boolean DEFAULT false;
+        ALTER TABLE messages ADD COLUMN IF NOT EXISTS retrieval jsonb;
         """)
-        seed = not db.execute("SELECT 1 FROM sites WHERE model=%s", (MODEL,)).fetchone()
+        seed = not db.execute("SELECT 1 FROM sites WHERE model=%s", (INDEX_VERSION,)).fetchone()
     if seed:
         try:
             refresh()
@@ -139,17 +141,19 @@ def chat(data: Chat):
                 raise HTTPException(404, "Please start a new chat.")
         else:
             db.execute("INSERT INTO conversations(id) VALUES(%s)", (cid,))
+        trace = {}
         try:
             turns = db.execute("""SELECT question FROM messages WHERE conversation=%s
                                   ORDER BY id DESC LIMIT 3""", (cid,)).fetchall()
-            reply, sources, unresolved = answer(db, data.question, [x["question"] for x in reversed(turns)])
+            reply, sources, unresolved = answer(db, data.question, [x["question"] for x in reversed(turns)],trace)
         except (ValueError, KeyError, IndexError, TypeError, httpx.HTTPError) as exc:
             logging.warning("Chat service error: %s, status=%s", type(exc).__name__,
                             getattr(getattr(exc, "response", None), "status_code", None))
+            trace["state"] = "service error"
             reply, sources, unresolved = "The answer service is unavailable. Would you like a call back?", [], True
         source = sources[0] if sources else None
-        db.execute("INSERT INTO messages(conversation,question,reply,source,sources,needs_callback) VALUES(%s,%s,%s,%s,%s,%s)",
-                   (cid, data.question, reply, source, sources, unresolved))
+        db.execute("INSERT INTO messages(conversation,question,reply,source,sources,needs_callback,retrieval) VALUES(%s,%s,%s,%s,%s,%s,%s)",
+                   (cid, data.question, reply, source, sources, unresolved, Jsonb(trace)))
         captured = db.execute("SELECT 1 FROM leads WHERE conversation=%s", (cid,)).fetchone()
         return dict(conversation=cid, answer=reply, source=source, sources=sources, callback=unresolved and not captured)
 
@@ -168,12 +172,22 @@ def lead(data: Lead):
         return {"saved": True}
 
 
+@app.get("/retrieval/{message_id}", dependencies=[Depends(admin)])
+def retrieval(message_id: int):
+    with connect() as db:
+        row = db.execute("SELECT retrieval FROM messages WHERE id=%s",(message_id,)).fetchone()
+        if not row or not row["retrieval"]:
+            raise HTTPException(404,"No retrieval record for this turn.")
+        return row["retrieval"]
+
+
 @app.get("/dashboard", dependencies=[Depends(admin)])
 def dashboard():
     with connect() as db:
         return dict(site=db.execute("SELECT * FROM sites").fetchone(), origin=SITE, model=MODEL,
             pages=db.execute("""SELECT pages.*, count(chunks.page) AS chunks FROM pages
                 LEFT JOIN chunks ON pages.id=chunks.page GROUP BY pages.id ORDER BY url""").fetchall(),
-            chats=db.execute("""SELECT conversation, json_agg(messages ORDER BY id) AS turns
+            chats=db.execute("""SELECT conversation, json_agg((to_jsonb(messages)-'retrieval') ||
+                jsonb_build_object('has_trace',retrieval IS NOT NULL) ORDER BY id) AS turns
                 FROM messages GROUP BY conversation ORDER BY max(id) DESC""").fetchall(),
             leads=db.execute("SELECT * FROM leads ORDER BY created DESC").fetchall())

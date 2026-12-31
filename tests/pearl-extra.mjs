@@ -1,4 +1,5 @@
 import {writeFileSync} from 'node:fs'
+await new Promise(r=>setTimeout(r,60000))
 const cases=[
  ['extraFloor','At your lowest advertised prices what do three fillings and two IOPA images add up to?'],
  ['different','I paid a ₹300 advance. My first consultation was Monday and routine cleaning the next day. Does the same day credit apply?'],
@@ -30,5 +31,5 @@ for(const [id,question] of cases){
  out.push({id,question,status:r.status,answer,sources,callback,ms:Date.now()-t})
  writeFileSync('pearl-extra.json',JSON.stringify(out,null,2))
  console.log(id,r.status,callback)
- await new Promise(r=>setTimeout(r,Math.max(300,3000-(Date.now()-t))))
+ await new Promise(r=>setTimeout(r,Math.max(300,7200-(Date.now()-t))))
 }

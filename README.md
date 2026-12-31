@@ -34,7 +34,7 @@ Replace both origins with your deployed services. For a separate host, add its e
 <script defer src="https://clinic.example/widget.js" data-api="https://api.example"></script>
 ```
 
-The widget uses Shadow DOM for style isolation. The demo homepage opens it on wide screens. Each new page load starts a new chat. Citations open in another tab.
+The widget uses Shadow DOM for style isolation. The launcher opens it on demand. Each new page load starts a new chat. Citations open in another tab.
 
 ## Test
 
@@ -48,16 +48,8 @@ node tests/browser.mjs
 
 See [demo and sample inputs](DEMO.md), [design and limitations](DECISIONS.md) and [GitHub, Railway and Vercel commands](DEPLOY.md). No live deployment yet.
 
-## Reliability checks
+## Retrieval and evaluation
 
-The CI workflow runs the API, browser, billing and provider simulation tests without an API key. Run the live comparison only against a local demo configured with Gemini at port 8000 and the frontend at port 8080. It uses API quota, creates synthetic conversations and replaces the result JSON files. Baseline files under evals/baseline remain unchanged.
+From the staff dashboard, open Chats and expand **Inspect retrieval** under a new answer. See [RAG.md](RAG.md) for the implementation, model inputs, live tests, scoring and limitations. The [previous report](PEARL-EVALUATION.md) describes the retired hybrid approach only. The current live results are under [evals/rag-live](evals/rag-live).
 
-```powershell
-node tests/pearl-hard.mjs
-node tests/pearl-repeat.mjs
-node tests/pearl-extra.mjs
-node tests/check-citations.mjs
-node tests/score-pearl.mjs
-```
-
-The score checks facts, callback behavior and languages. Review the actual answers and evidence before making release decisions. See [evaluation](PEARL-EVALUATION.md).
+The API sends the question, recent conversation questions and retrieved website excerpts to Gemini. The admin-only retrieval record persists in PostgreSQL. Use fictional visitor data.

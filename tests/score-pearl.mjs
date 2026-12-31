@@ -4,7 +4,7 @@ import assert from 'node:assert/strict'
 const read=name=>JSON.parse(readFileSync(name,'utf8'))
 const original=read('pearl-results.json'), repeats=read('pearl-repeat.json'), extra=read('pearl-extra.json')
 for(const [now,file] of [[original,'pearl-results.json'],[repeats,'pearl-repeat.json']]){
- assert.deepEqual(now.map(x=>x.question),read('evals/baseline/'+file).map(x=>x.question))
+ assert.deepEqual(now.map(x=>x.question),JSON.parse(readFileSync(new URL('../evals/baseline/'+file,import.meta.url),'utf8')).map(x=>x.question))
 }
 const checks=[
  [/1,200/,/1,500/],[/3,450/,/var|depend|not guaranteed/i],[/14/,/separate|not included|billed/i],[/once/,/not specify/],[/five|5/,/seven|7/,/original/i],
