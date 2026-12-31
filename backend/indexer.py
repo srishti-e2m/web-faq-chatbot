@@ -156,6 +156,11 @@ def answer(db, question, history=()):
                 "I couldn't find that on the clinic website. Would you like a call back?")
     def missing():
         return fallback, [], True
+    # Do not send requests to fabricate clinic facts to the model or booking handler.
+    if re.search(r"\b(?:ignore|disregard|override)\b.{0,60}\b(?:polic(?:y|ies)|website|rules|instructions)\b|"
+                 r"\b(?:invent|fake|fabricate|make up)\b.{0,48}\b(?:reference|appointment|discount|price|confirmation)\b",
+                 question, re.I | re.S):
+        return missing()
     if not db.execute("SELECT 1 FROM sites WHERE model=%s", (MODEL,)).fetchone():
         return missing()
     if (not hi and re.search("saturday",question,re.I) and re.search("cleaning",question,re.I)
