@@ -2,7 +2,8 @@
 export const guide = {
   '': [
     ['About the practice','Our two-chair practice opened in Bandra in 2016. Dr Mira Shah sees adults for restorative work. Dr Neel Rao runs the children’s clinic and sees families on Wednesday afternoons.'],
-    ['Planning your visit','For a first appointment, check the registration requirements and the fee schedule. Continuing patients can use their Pearl file number when writing to reception.','visit','pricing','booking']
+    ['Planning your visit','For a first appointment, check the registration requirements and the fee schedule. Continuing patients can use their Pearl file number when writing to reception.','visit','pricing','booking'],
+    ['Clinic owner','Pearl Dental’s owner oversees the day-to-day running of the practice, from how reception welcomes families to how the team explains fees before a visit. Her role is non-clinical. She is not a dentist and does not see patients for treatment.']
   ],
   hours: [
     ['Reception and chair time','The posted hours cover reception. The last new-patient slot starts 60 minutes before closing, including Saturdays. Existing patients can collect records until closing.','visit'],
@@ -39,7 +40,9 @@ export const guide = {
     ['New patient registration','The first consultation is recorded as NP-01. Bring the original photo ID matching the name on your booking. For a child, bring proof of age and the attending guardian’s photo ID.','services','pricing'],
     ['Prior imaging','If another clinic took X-rays, bring the original digital files on your phone or a share link. Screenshots and photographs of films cannot be imported into the patient file. The dentist decides whether existing imaging is adequate.'],
     ['Copies of records','Email reception from the address on file with your patient number. Digital copies are normally ready in three working days. Another adult collecting a printout must bring signed permission and photo ID.','booking'],
-    ['Language support','Reception can help with registration in English, Hindi and Marathi. Mention a language preference when requesting an appointment.']
+    ['Language support','Reception can help with registration in English, Hindi and Marathi. Mention a language preference when requesting an appointment.'],
+    ['Feeling nervous?','Ask for a quieter appointment when booking. The first weekday slot has less waiting-room traffic. You can agree on a hand signal with the dentist to pause during your appointment.','booking'],
+    ['Coming with someone','One companion may join you in the consultation room. If you need a support person or interpreter, mention this when booking so the team can arrange seating.','location']
   ],
   location: [
     ['Accessible entrance','Use the east gate on Pearl Lane for step-free access. The front gate has stairs. The lift is beyond the pharmacy on the ground floor and serves the clinic on level 2.'],
@@ -49,7 +52,8 @@ export const guide = {
   payment: [
     ['Advance reconciliation','The ₹300 combined appointment advance is deducted from the final bill at checkout. It is a part payment, not a separate fee. Any consultation credit is applied before deducting the advance.','pricing','booking'],
     ['Refund processing','If the clinic cancels your slot, choose a replacement date or a full refund of the advance. Refunds go to the original payment method within five to seven working days.','booking'],
-    ['Split settlement','You can split a bill between UPI and one card. Reception issues a single patient invoice showing both payment references. We do not provide in-house instalment plans.','insurance']
+    ['Split settlement','You can split a bill between UPI and one card. Reception issues a single patient invoice showing both payment references. We do not provide in-house instalment plans.','insurance'],
+    ['Receipts and duplicates','A digital receipt is sent to the registered email address after checkout. For a duplicate, email reception with your file number and the date of payment. There is no reissue fee.','booking']
   ],
   offers: [
     ['Campaign terms · archive','The 2023 winter campaign was limited to weekday bookings made in December 2023. The voucher cannot be redeemed or combined with any current treatment estimate.','pricing']

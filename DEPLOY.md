@@ -12,15 +12,15 @@ npm.cmd install -g @railway/cli vercel
 ```powershell
 gh auth login
 gh auth setup-git
-git push -u origin feat/clinic-gemini
-gh pr create --base main --head feat/clinic-gemini --title "Explain clinic policies with Gemini and section citations" --body "Adds cross-page retrieval, clinic policies, Gemini and callback tests. See DEMO.md."
+git push -u origin feat/pearl-experience
+gh pr create --base main --head feat/pearl-experience --title "Redesign Pearl Dental with interactive treatments and visit planning" --body "Adds treatment explorer, owner profile, visit planner, linked policy sections and browser checks. See DEMO.md."
 gh pr checks --watch
 ```
 
 Review the PR and run these separately when ready.
 
 ```powershell
-gh pr merge feat/clinic-gemini --merge
+gh pr merge feat/pearl-experience --merge
 git switch main
 git pull --ff-only origin main
 ```
@@ -47,10 +47,9 @@ Save API_URL and SITE_URL as Production environment variables in Vercel too for 
 
 ```powershell
 railway login
-Set-Location backend
 railway link
-railway up --service api
-Set-Location ..
+railway up ./backend --path-as-root --service api --detach
+# Wait for the Railway deployment to become active first.
 Invoke-RestMethod "$api/health"
 Start-Process "$site/admin/"
 Start-Process "$site/"
