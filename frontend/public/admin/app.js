@@ -31,7 +31,7 @@ function inspectTurn(card,turn){
     try{
       const t=await request('/retrieval/'+turn.id)
       content.replaceChildren()
-      add(content,'p',t.index+' · '+t.state)
+      add(content,'p',[t.intent,t.index,t.state].filter(Boolean).join(' · '))
       if(t.queries){
         t.queries.forEach((q,i)=>add(content,'p',(i?'Context search':'Question')+' — '+q))
         add(content,'p',(t.generator?(t.sent_ids?.length||0)+' passages sent to '+t.generator:'Offline extract')+

@@ -88,22 +88,32 @@
     pending = true
     ask.reset()
     ask.elements[1].disabled = true
-    log.querySelectorAll(':scope > button').forEach(b=>b.remove())
+    log.querySelectorAll(':scope > button, :scope > form').forEach(b=>b.remove())
     bubble(question,true)
     const p = bubble('Thinking…')
     try {
       const r = await post('/chat',{question,conversation})
       conversation = r.conversation
       p.textContent = r.answer
+      const pages = new Set()
       for(const url of r.sources){
+        const path = new URL(url).pathname
+        if(pages.has(path)) continue
+        pages.add(path)
         const a = document.createElement('a')
         a.href = url
         a.target = '_blank'
         a.rel = 'noopener'
-        a.textContent = 'View source · '+(a.pathname.split('/')[1] || 'home')+a.hash.replace('#section-', ' §')+' ↗'
+        a.textContent = 'View source · '+(a.pathname.split('/')[1] || 'home')+' ↗'
         p.append(a)
       }
-      if(r.callback) callback(/[ऀ-ॿ]/.test(question))
+      if(r.callback && !saved){
+        const hindi=r.language==='hi'
+        const offer=document.createElement('button')
+        offer.textContent=hindi?'कॉल का अनुरोध करें':'Request a callback'
+        offer.onclick=()=>{offer.remove();callback(hindi);log.scrollTop=log.scrollHeight}
+        log.append(offer)
+      }
     } catch(err) { p.textContent = err.message }
     pending = false
     ask.elements[1].disabled = false

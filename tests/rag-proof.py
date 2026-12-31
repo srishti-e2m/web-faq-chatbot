@@ -29,7 +29,7 @@ with connect() as db:
             result,links,callback=indexer.answer(db,question,trace=trace)
         print(expected, result,links,trace["state"],flush=True)
         methods=[call.args[1] for call in calls.call_args_list]
-        assert methods[:2]==["batchEmbedContents","generateContent"]
+        assert methods[:3]==["generateContent","batchEmbedContents","generateContent"]
         assert trace["sent_ids"]==list(range(len(trace["passages"])))
         if expected:
             assert str(expected) in result and not callback and links==[url]

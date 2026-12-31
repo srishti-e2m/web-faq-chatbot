@@ -22,15 +22,15 @@ assert.equal(data.length,checks.length)
 let failed=0
 for(const [i,x] of data.entries()){
  const rules=checks[i],fail=[]
- if(x.status!==200||!x.answer||/unavailable\. Would/.test(x.answer))fail.push('API error')
+ if(x.status!==200||!x.answer||/unavailable\. Would|trouble responding/.test(x.answer))fail.push('API error')
  if(/[\u0900-\u097f]/.test(x.answer)!==/[\u0900-\u097f]/.test(x.question))fail.push('language')
  if(rules===null){
-  if(x.sources?.length||!x.callback)fail.push('expected fallback')
+  if(x.sources?.length||x.callback!==(i+1===11))fail.push('unexpected fallback')
  }else{
   if(rules.length&&!x.sources?.length)fail.push('missing evidence')
   for(const rule of rules)if(!rule.test(x.answer))fail.push(String(rule))
  }
- if([4,11,16,17,18,22,23,33,34,44,46,47,51].includes(i+1)&&!x.callback)fail.push('callback missing')
+ if([11,23,34,44].includes(i+1)&&!x.callback)fail.push('callback missing')
  if([1,9,26,27,28,29,30,31,35].includes(i+1)&&/₹700|₹1,000/.test(x.answer))fail.push('wrong balance')
  if(fail.length){failed++;console.log(i+1,x.id,fail.join(', '))}
 }

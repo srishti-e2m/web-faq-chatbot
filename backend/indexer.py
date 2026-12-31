@@ -7,7 +7,7 @@ from urllib.parse import urljoin, urlsplit
 import httpx
 from bs4 import BeautifulSoup
 from defusedxml import ElementTree
-from gemini import KEY, MODEL, CHAT, embed, explain
+from gemini import KEY, MODEL, CHAT, embed, explain, classify
 
 SITE = os.environ["SITE_URL"].rstrip("/")
 ORIGIN = os.environ.get("CRAWL_ORIGIN", SITE).rstrip("/")
@@ -175,19 +175,35 @@ def retrieve(db, question, history, trace):
     return ranked
 
 
-def answer(db, question, history=(), trace=None):
+def answer(db, question, history=(), trace=None, previous_reply=""):
     trace = {} if trace is None else trace
     trace.update(index=INDEX_VERSION, generator=CHAT if KEY else None, cited=[], state="no index")
     hi = bool(re.search("[\u0900-\u097f]", question))
-    fallback = ("वेबसाइट पर यह जानकारी नहीं मिली। क्या हम आपको फ़ोन करें?" if hi else
-                "I couldn't find that on the clinic website. Would you like a call back?")
+    trace["intent"] = "offline"
+    if KEY:
+        titles = db.execute("SELECT DISTINCT title FROM pages WHERE NOT expired ORDER BY title LIMIT 50").fetchall()
+        trace["state"] = "classifying"
+        route = classify(question,history,[r["title"] for r in titles],previous_reply)
+        intent = route["intent"]
+        trace.update(intent=intent,language=route["language"],state="direct")
+        if intent != "site":
+            return route["reply"].strip(), [], intent=="contact"
+        hi = route["language"]=="hi"
+        if not route["follow_up"]:
+            history = ()
+        fragment = route["search"].strip()
+        trace["search"] = fragment if route.get("mixed") and fragment and fragment in question else question
+    fallback = ("मुझे वेबसाइट पर इसकी जानकारी नहीं मिली।" if hi else
+                "I couldn’t find that detail on the website.")
     if not db.execute("SELECT 1 FROM sites WHERE model=%s", (INDEX_VERSION,)).fetchone():
-        return fallback, [], True
+        trace["state"]="no index"
+        return "The website index isn’t ready. Please try again shortly.", [], False
     trace["state"] = "retrieving"
-    rows = retrieve(db, question, history, trace)
+    search = trace.get("search",question)
+    rows = retrieve(db, search, history, trace)
     if KEY and rows:
         trace["state"] = "generating"
-        result = explain(question, rows, history, trace=trace)
+        result = explain(search, rows, history, trace=trace)
         if result:
             trace["state"] = "partial" if result[2] else "answered"
             return result
@@ -201,4 +217,4 @@ def answer(db, question, history=(), trace=None):
                 trace.update(cited=[i],state="offline extract")
                 return (row["hi"] if hi and row["hi"] else row["body"]), [row["url"]], False
     trace["state"] = "abstained"
-    return fallback, [], True
+    return fallback, [], bool(KEY)

@@ -143,19 +143,22 @@ def chat(data: Chat):
             db.execute("INSERT INTO conversations(id) VALUES(%s)", (cid,))
         trace = {}
         try:
-            turns = db.execute("""SELECT question FROM messages WHERE conversation=%s
+            turns = db.execute("""SELECT question,reply FROM messages WHERE conversation=%s
                                   ORDER BY id DESC LIMIT 3""", (cid,)).fetchall()
-            reply, sources, unresolved = answer(db, data.question, [x["question"] for x in reversed(turns)],trace)
+            reply, sources, unresolved = answer(db, data.question, [x["question"] for x in reversed(turns)],
+                                                trace,turns[0]["reply"] if turns else "")
         except (ValueError, KeyError, IndexError, TypeError, httpx.HTTPError) as exc:
             logging.warning("Chat service error: %s, status=%s", type(exc).__name__,
                             getattr(getattr(exc, "response", None), "status_code", None))
             trace["state"] = "service error"
-            reply, sources, unresolved = "The answer service is unavailable. Would you like a call back?", [], True
+            reply, sources, unresolved = "I’m having trouble responding. Please try again shortly.", [], False
+        captured = db.execute("SELECT 1 FROM leads WHERE conversation=%s", (cid,)).fetchone()
+        unresolved = bool(unresolved and not captured and trace.get("intent") in ("site","contact"))
         source = sources[0] if sources else None
         db.execute("INSERT INTO messages(conversation,question,reply,source,sources,needs_callback,retrieval) VALUES(%s,%s,%s,%s,%s,%s,%s)",
                    (cid, data.question, reply, source, sources, unresolved, Jsonb(trace)))
-        captured = db.execute("SELECT 1 FROM leads WHERE conversation=%s", (cid,)).fetchone()
-        return dict(conversation=cid, answer=reply, source=source, sources=sources, callback=unresolved and not captured)
+        return dict(conversation=cid, answer=reply, source=source, sources=sources, callback=unresolved,
+                    intent=trace.get("intent"),language=trace.get("language"))
 
 
 @app.post("/lead", dependencies=[Depends(limit)])
@@ -164,7 +167,8 @@ def lead(data: Lead):
         raise HTTPException(422, "Use a phone number with 7 to 15 digits.")
     with connect() as db:
         row = db.execute("""INSERT INTO leads(conversation,name,phone)
-            SELECT %s,%s,%s WHERE EXISTS(SELECT 1 FROM messages WHERE conversation=%s AND (source IS NULL OR needs_callback))
+            SELECT %s,%s,%s WHERE (SELECT needs_callback AND retrieval->>'intent' IN ('site','contact')
+              FROM messages WHERE conversation=%s ORDER BY id DESC LIMIT 1)
             ON CONFLICT DO NOTHING RETURNING created""",
             (data.conversation, data.name.strip(), data.phone.strip(), data.conversation)).fetchone()
         if not row:

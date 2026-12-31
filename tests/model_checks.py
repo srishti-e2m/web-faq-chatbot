@@ -29,11 +29,9 @@ class ModelChecks(unittest.TestCase):
         rows=[dict(title="Pickup",url="/pickup/",body="If the shop closes, the order can be collected later.")]
         draft=dict(supported=True,mode="lookup",answer="Pickup is allowed only if the shop closes.",evidence=[0])
         with patch("gemini.generate",return_value=draft):
-            answer,urls,callback=gemini.explain("Can I collect later?",rows)
-            self.assertTrue(callback)
-            self.assertNotIn("only if",answer)
-            self.assertIn(rows[0]["body"],answer)
-            self.assertEqual(urls,["/pickup/"])
+            trace={}
+            self.assertIsNone(gemini.explain("Can I collect later?",rows,trace=trace))
+            self.assertEqual(trace["validation"],"Unsupported exclusivity")
 
     def test_invalid_total_retains_policy_without_numbers(self):
         draft=dict(supported=True,mode="calculation",answer="Invoice",evidence=[0],
