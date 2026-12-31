@@ -21,21 +21,25 @@ const treatments=[
  ['Whitening','From ₹6,000','A separate assessment comes first. The dentist confirms your final quote before treatment.','Can I use the old whitening voucher?','services/#section-5'],
  ['Children’s visits','Ages 5–12','Wednesday afternoons with Dr Neel Rao. Bring proof of age and a guardian’s photo ID.','Can my 7 year old get a checkup on Saturday?','services/#section-3']
 ]
-const explore=`<div class="explore block" id="care"><small>OUR TREATMENTS</small><h2>What brings you in?</h2>
-<div class="choices">${treatments.map(([name],i)=>`<button aria-pressed="${!i}" data-choice="${i}">${name}</button>`).join('')}</div>
-<div aria-live="polite">${treatments.map(([name,cost,desc,q,url],i)=>`<div class="detail" ${i?'hidden':''}><div><h3>${name}</h3><b>${cost}</b><p>${desc}</p><a href="/${url}">Read the details ↗</a></div><div><small>ASK PEARL</small><button data-question="${q}">${q} ↗</button></div></div>`).join('')}</div></div>`
+const explore=`<div class="explore block" id="care"><div class="sectionTitle"><h2>What brings you in?</h2><a href="/pricing/">Full price list ↗</a></div>
+<div class="catalog"><div class="choices">${treatments.map(([name],i)=>`<button aria-pressed="${!i}" data-choice="${i}"><span>0${i+1}</span>${name}<i>↗</i></button>`).join('')}</div>
+<div aria-live="polite">${treatments.map(([name,cost,desc,q,url],i)=>`<div class="detail" ${i?'hidden':''}><div class="render art${i}" aria-hidden="true"></div><div class="copy"><small>${cost}</small><h3>${name}</h3><p>${desc}</p><a href="/${url}">Read the details ↗</a></div><button data-question="${q}">${icon('chat')} ${q} <i>→</i></button></div>`).join('')}</div></div></div>`
 const team=`<div class="team block" id="team"><div><small>THE PRACTICE</small><h2>Meet your dentists.</h2><p>Two chairs, two dentists, one neighbourhood practice in Bandra West since 2016.</p>${plan}</div>
 <div>${photo(2,'Illustration of Dr Mira Shah')}<h3>Dr Mira Shah</h3>Adult & restorative dentistry</div>
 <div>${photo(3,'Illustration of Dr Neel Rao')}<h3>Dr Neel Rao</h3>Children’s dentistry · Wednesdays</div></div>`
 const quick=`<div class="quick">${[['smile','First visit','What to bring','visit'],['shield','Insurance','Claims & paperwork','insurance'],['tooth','Treatment fees','Explore pricing','pricing'],['pin','Find us','Parking & access','location']].map(([i,a,b,u])=>`<a href="/${u}/">${icon(i)}<div><b>${a}</b><span>${b}</span></div>↗</a>`).join('')}</div>`
 export function page(k,label,title,body,owner){
  const text=body.map(t=>{const [en,hi='']=t.split('|');return '<p data-hi="'+hi+'">'+en+'</p>'}).join('')
- return `<main class="${k?'inside':'home'}"><section><small>${icon('pin')} BANDRA WEST · MUMBAI</small>
- <h1>${k?title:'A little more<br>room to <em>smile.</em>'}</h1>
- ${k?text:'<p>Family dentistry in Bandra West. From your child’s first checkup to a brighter smile, know what to expect and what you’ll pay.</p>'}
- <nav>${k?plan:'<a class="solid" href="#care">Explore treatments ↘</a>'}<button data-chat>${icon('chat')} Ask Pearl</button></nav></section>
- <aside>${photo(k?1:0,k?'Sunlit treatment room':'Smiling patient')}${hours}</aside></main>
- ${k==='services'?explore:k?'':quick+explore+owner+team}`
+ const ask=`<button data-chat>${icon('chat')} Ask Pearl</button>`
+ if(k==='services') return `${explore.replace('<h2>What brings you in?</h2>','<h1>Our treatments</h1>')}<main class="intro"><div>${text}</div>${ask}</main>`
+ if(k) return `<main class="inside"><section><small><a href="/">Home</a> / ${label}</small><h1>${title}</h1>${text}
+ <nav>${plan}${ask}</nav></section><aside>${['visit','location','booking','hours'].includes(k)?photo(1,'Our treatment room'):'<div class="render art1"></div>'}${hours}</aside></main>`
+ return `<main class="home"><section><small>${icon('pin')} Bandra West, Mumbai</small>
+ <h1>Healthy teeth.<br><em>Happy you.</em></h1>
+ <p>Family dentistry for every age, with clear prices and a little extra time for your questions.</p>
+ <nav><a class="solid" href="#care">Explore treatments ↘</a>${ask}</nav></section>
+ <aside><div class="render art3"></div></aside></main>
+ ${quick}${explore}${owner}${team}`
 }
 export const planner=`<dialog aria-labelledby="planTitle"><button class="close" aria-label="Close planner">×</button><small>PEARL DENTAL · BANDRA</small>
 <h2 id="planTitle">Plan your visit</h2>

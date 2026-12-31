@@ -1,4 +1,15 @@
 const find = selector => document.querySelector(selector)
+function revealCitation(){
+  const article=document.getElementById(location.hash.slice(1))
+  const details=article?.querySelector('details')
+  if(details){
+    details.open=true
+    article.scrollIntoView({block:'center'})
+  }
+}
+window.addEventListener('hashchange',revealCitation)
+revealCitation()
+find('#links a[href="'+location.pathname+'"]')?.setAttribute('aria-current','page')
 const menu = find('.menu')
 menu.onclick = () => {
   const open = menu.getAttribute('aria-expanded') !== 'true'
@@ -13,7 +24,7 @@ function indiaDate(){
 const weekday=date=>new Date(date+'T12:00:00Z').getUTCDay()
 function schedule(){
   const d=weekday(indiaDate())
-  find('#today').textContent=d===0?'Closed on Sundays':d===6?'Today · 10 am – 4 pm':'Today · 9 am – 7 pm'
+  if(find('#today')) find('#today').textContent=d===0?'Closed on Sundays':d===6?'Today · 10 am – 4 pm':'Today · 9 am – 7 pm'
   find('#day').min=indiaDate()
 }
 schedule()

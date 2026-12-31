@@ -48,6 +48,14 @@ try{
  await p.locator('.menu').click()
  await p.locator('[data-chat]').click()
  assert.ok(await p.getByLabel('Question').isVisible())
+ await p.goto(site+'/services/')
+ for(const button of await p.locator('[data-choice]').all()){
+   await button.click()
+   assert.equal(await p.locator('.detail:visible h3').innerText(),(await button.innerText()).trim())
+ }
+ await p.goto(site+'/pricing/#section-2')
+ assert.ok(await p.locator('#section-2 details').evaluate(el=>el.open))
+ assert.ok(await p.evaluate(()=>document.body.scrollWidth<=innerWidth))
  assert.deepEqual(errors,[])
  console.log('Browser flow passed')
 }finally{await browser.close()}

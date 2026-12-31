@@ -5,23 +5,23 @@
   document.body.append(host)
   const root = host.attachShadow({mode:'open'})
   root.innerHTML = `<style>
-    :host{all:initial;position:fixed;bottom:20px;right:20px;z-index:2147483000;font:15px/1.5 system-ui;color:#143d38}
+    :host{all:initial;position:fixed;bottom:20px;right:20px;z-index:2147483000;font:15px/1.5 system-ui;color:#20194a}
     *{box-sizing:border-box}button,input{font:inherit;border:none;border-radius:14px;padding:10px 13px}
-    button{background:#12584f;color:white;cursor:pointer}button:disabled{opacity:.55}
+    button{background:#392081;color:white;cursor:pointer}button:disabled{opacity:.55}
     #launch{border-radius:40px;padding:15px 23px;box-shadow:0 6px 25px #163c3730}
     @media(max-width:760px){#launch{font-size:14px;padding:11px 16px}}
-    section{background:#f7f9f6;border-radius:24px;width:min(360px,calc(100vw - 40px));height:min(535px,calc(100dvh - 40px));box-shadow:0 16px 60px #143d3838;border:1px solid #143d3815;overflow:hidden}
+    section{background:#f6f4fc;border-radius:24px;width:min(360px,calc(100vw - 40px));height:min(535px,calc(100dvh - 40px));box-shadow:0 16px 60px #20194a38;border:1px solid #20194a15;overflow:hidden}
     section:not([hidden]){display:flex;flex-direction:column}
-    header{display:flex;align-items:center;gap:12px;background:#12584f;color:white;padding:17px}
-    header b{font-size:17px}header span{background:#dcf4ae;color:#12584f;border-radius:50%;width:43px;text-align:center;font-size:28px}
+    header{display:flex;align-items:center;gap:12px;background:#392081;color:white;padding:17px}
+    header b{font-size:17px}header span{background:#e0d1ff;color:#392081;border-radius:50%;width:43px;text-align:center;font-size:28px}
     header button{margin-left:auto;font-size:22px;padding:4px}
     article{overflow:auto;flex:1;padding:16px;overflow-wrap:anywhere}
     p{margin:0 0 12px;background:white;padding:12px 14px;border-radius:4px 17px 17px;max-width:94%}
-    .user{background:#dff4c1;margin-left:auto;width:fit-content;border-radius:17px 4px 17px 17px}
-    a{display:block;color:#126459;margin-top:7px;font-weight:600}
-    article>button{font-size:13px;border-radius:25px;margin:0 4px 6px 0;background:none;color:#12584f;border:1px solid #aacbc3}
-    input{min-width:0;width:100%;background:white;color:#123f39}form{display:flex;gap:6px;padding:9px;background:white;border-radius:16px;margin:10px}
-    article form{flex-direction:column;margin:0 0 10px;background:#e8efe9}
+    .user{background:#e6deff;margin-left:auto;width:fit-content;border-radius:17px 4px 17px 17px}
+    a{display:block;color:#5936c5;margin-top:7px;font-weight:600}
+    article>button{font-size:13px;border-radius:25px;margin:0 4px 6px 0;background:none;color:#392081;border:1px solid #c5bbe6}
+    input{min-width:0;width:100%;background:white;color:#20194a}form{display:flex;gap:6px;padding:9px;background:white;border-radius:16px;margin:10px}
+    article form{flex-direction:column;margin:0 0 10px;background:#ede8fb}
     footer{font-size:11px;text-align:center;padding:0 6px 10px}
     </style>
     <button id="launch">✳ &nbsp; Ask Pearl</button>

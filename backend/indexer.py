@@ -105,8 +105,8 @@ def discover(start):
                 content = p.get_text(" ", strip=True)
                 article = p.find_parent("article")
                 anchor = ""
-                if article and article.h2:
-                    content = article.h2.get_text(" ", strip=True) + ". " + content
+                if article and (heading_tag := article.select_one("h2,summary")):
+                    content = heading_tag.get_text(" ", strip=True) + ". " + content
                     if re.fullmatch(r"section-\d+", article.get("id", "")):
                         anchor = "#" + article["id"]
                 if len(content) >= 10:
