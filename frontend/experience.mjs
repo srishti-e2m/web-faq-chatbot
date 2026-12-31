@@ -11,7 +11,7 @@ const icon=k=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${icons[k]}"
 const plan=`<button class="solid" data-plan>${icon('calendar')} Plan a visit</button>`
 export const header=`<header><a class="brand" href="/">${icon('tooth')}Pearl Dental</a>
 <button class="menu" aria-expanded="false" aria-controls="links">Menu ☰</button>
-<nav id="links"><a href="/services/">Treatments</a><a href="/#section-3">Our team</a><a href="/pricing/">Fees</a><a href="/insurance/">Insurance</a><a href="/location/">Find us</a></nav>${plan}</header>`
+<nav id="links"><a href="/services/">Treatments</a><a href="/#team">Our team</a><a href="/pricing/">Fees</a><a href="/insurance/">Insurance</a><a href="/location/">Find us</a></nav>${plan}</header>`
 const hours=`<a class="hours" href="/hours/">${icon('clock')}<div><b id="today">Clinic hours</b><span>Regular schedule · Excludes holidays</span></div>↗</a>`
 const photo=(n,alt)=>`<div role="img" aria-label="${alt}" class="photo pic${n}"></div>`
 const treatments=[
@@ -28,7 +28,7 @@ const team=`<div class="team block" id="team"><div><small>THE PRACTICE</small><h
 <div>${photo(2,'Illustration of Dr Mira Shah')}<h3>Dr Mira Shah</h3>Adult & restorative dentistry</div>
 <div>${photo(3,'Illustration of Dr Neel Rao')}<h3>Dr Neel Rao</h3>Children’s dentistry · Wednesdays</div></div>`
 const quick=`<div class="quick">${[['smile','First visit','What to bring','visit'],['shield','Insurance','Claims & paperwork','insurance'],['tooth','Treatment fees','Explore pricing','pricing'],['pin','Find us','Parking & access','location']].map(([i,a,b,u])=>`<a href="/${u}/">${icon(i)}<div><b>${a}</b><span>${b}</span></div>↗</a>`).join('')}</div>`
-export function page(k,label,title,body,owner){
+export function page(k,label,title,body){
  const text=body.map(t=>{const [en,hi='']=t.split('|');return '<p data-hi="'+hi+'">'+en+'</p>'}).join('')
  const ask=`<button data-chat>${icon('chat')} Ask Pearl</button>`
  if(k==='services') return `${explore.replace('<h2>What brings you in?</h2>','<h1>Our treatments</h1>')}<main class="intro"><div>${text}</div>${ask}</main>`
@@ -39,7 +39,7 @@ export function page(k,label,title,body,owner){
  <p>Family dentistry for every age, with clear prices and a little extra time for your questions.</p>
  <nav><a class="solid" href="#care">Explore treatments ↘</a>${ask}</nav></section>
  <aside><div class="render art3"></div></aside></main>
- ${quick}${explore}${owner}${team}`
+ ${quick}${explore}${team}`
 }
 export const planner=`<dialog aria-labelledby="planTitle"><button class="close" aria-label="Close planner">×</button><small>PEARL DENTAL · BANDRA</small>
 <h2 id="planTitle">Plan your visit</h2>

@@ -18,13 +18,14 @@ cpSync('public','dist',{recursive:true})
 writeFileSync('dist/config.js','window.API='+JSON.stringify(api))
 const link=k=>'<a href="/'+(k?k+'/':'')+'">'+pages[k][0]+'</a>'
 for(const [k,[label,title,...body]] of Object.entries(pages)){
-  const owner = k ? "" : `<article class="owner block" id="section-3"><img src="/owner.png" alt="Pearl Dental clinic owner" loading="lazy"><div><small>BEHIND PEARL DENTAL</small><h2>Meet the owner.</h2><p>${guide[k][2][1]}</p><a href="#team">Meet the dentists ↓</a></div></article>`
+  const owner = k ? "" : `<article class="owner block" id="section-3"><img src="/owner.png" alt="Pearl Dental clinic owner" loading="lazy"><div><small>BEHIND PEARL DENTAL</small><h2>Meet the owner.</h2><p>${guide[k][2][1]}</p><a href="#team">Meet the dentists ↑</a></div></article>`
   mkdirSync('dist/'+k,{recursive:true})
   writeFileSync('dist/'+k+'/index.html',`<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${label} · Pearl Dental</title>
   ${k==='offers'?'<meta name="faq-status" content="expired">':''}
   <link rel="stylesheet" href="/style.css">
-  <link rel="stylesheet" href="/experience.css"><body class="page-${k||'home'}">${header}${page(k,label,title,body,owner)}
+  <link rel="stylesheet" href="/experience.css"><body class="page-${k||'home'}">${header}${page(k,label,title,body)}
   <div class="guide"><div><small>Patient guide</small><h2>Good to know</h2><p>Need help with a specific question?</p><button onclick="window.openPearl()">Ask Pearl ↗</button></div><div>${guide[k].slice(0,k?undefined:2).map(([heading,body,...related],i)=>`<article id="section-${i+1}"><details ${!i?'open':''}><summary>${heading}</summary><p>${body}</p><nav>${related.map(link).join('')}</nav></details></article>`).join('')}</div></div>
+  ${owner}
   <footer><strong>Plan your visit</strong><nav>${Object.keys(pages).map(link).join('')}</nav>Fictional clinic · Patient, dentist and interior images generated with AI · Demo only · <a href="/admin/">Staff dashboard ↗</a></footer>
   <script src="/widget.js" data-api="${api}" ></script>${planner}<script src="/experience.js"></script></body></html>`)
 }
