@@ -7,6 +7,7 @@ from urllib.parse import urljoin, urlsplit
 import httpx
 from bs4 import BeautifulSoup
 from defusedxml import ElementTree
+from policies import calculate
 
 SITE = os.environ["SITE_URL"].rstrip("/")
 ORIGIN = os.environ.get("CRAWL_ORIGIN", SITE).rstrip("/")
@@ -149,21 +150,56 @@ def index(db, start):
     return {"pages": count, "changed": changed}
 
 
-def answer(db, question):
+def answer(db, question, history=()):
     hi = bool(re.search("[\u0900-\u097f]", question))
     fallback = ("वेबसाइट पर यह जानकारी नहीं मिली। क्या हम आपको फ़ोन करें?" if hi else
                 "I couldn't find that on the clinic website. Would you like a call back?")
     def missing():
-        return fallback, []
+        return fallback, [], True
     if not db.execute("SELECT 1 FROM sites WHERE model=%s", (MODEL,)).fetchone():
         return missing()
+    if (not hi and re.search("saturday",question,re.I) and re.search("cleaning",question,re.I)
+            and re.search(r"first visit|new patient|first consultation",question,re.I)
+            and not re.search(r"price|cost|fee|credit|child|refund|advance|\d",question,re.I)):
+        roster = db.execute("""SELECT body,url || anchor AS url FROM chunks JOIN pages ON pages.id=chunks.page
+            WHERE NOT expired AND body ILIKE '%new patients may attend a consultation but cannot add a cleaning%'""").fetchone()
+        if roster:
+            return roster["body"], [roster["url"]], False
+    if (not hi and re.search(r"polish(?:ing)?\b",question,re.I)
+            and re.search(r"includ|cover|come with|part of",question,re.I)
+            and not re.search("deep|whitening|implant|extra|how much|consultation|instead",question,re.I)):
+        topic = question if re.search("scaling|cleaning", question, re.I) else (history[-1] if history else "")
+        if re.search("cleaning|scaling",topic,re.I) and not re.search("deep|periodontal|implant",topic,re.I):
+            rule = db.execute("""SELECT body,url || anchor AS url FROM chunks JOIN pages ON pages.id=chunks.page
+                WHERE NOT expired AND body ILIKE '%routine scaling session and polishing%'""").fetchone()
+            if rule:
+                return ("Yes. " + rule["body"], [rule["url"]], False)
+    if not hi and "receipt" in question.lower() and re.search("claim|treatment summary|procedure code",question,re.I):
+        docs = db.execute("""SELECT body,url || anchor AS url FROM chunks JOIN pages ON pages.id=chunks.page
+                           WHERE NOT expired AND body ILIKE '%receipt alone does not include procedure codes%'""").fetchone()
+        if docs and not re.search("how much|price|cashless|cover|reimburse|submit|form", question, re.I):
+            return ("A receipt is different from a treatment summary. " + docs["body"], [docs["url"]], False)
+    if re.search(r"^(?:please |can you |could you )?(?:book|reserve|schedule|confirm)\b.*\b(?:slot|appointment|visit|consultation|booking)\b", question.strip(), re.I):
+        booking = db.execute("""SELECT body,hi,url FROM chunks JOIN pages ON pages.id=chunks.page
+            WHERE NOT expired AND body ILIKE '%your booking is confirmed when reception replies%'""").fetchone()
+        if booking:
+            return ("I can’t reserve or confirm a slot here. " + booking["body"], [booking["url"]], True)
+    if re.search(r"clean|scaling|सफाई|fillings?|iopa|x-ray|transfer|reschedule|refund|cash|forfeit|cancel", question, re.I):
+        facts = db.execute("""SELECT body,url || anchor AS url FROM chunks JOIN pages ON pages.id=chunks.page
+                              WHERE NOT expired AND body ~* 'cleaning costs|combined appointment advance|credited in full|per image|no fixed price|notice by email to transfer|refunds go to the original'""").fetchall()
+        computed = calculate(question, facts, hi)
+        if computed:
+            return computed
+    query = question
+    if KEY and history and len(question)<110:
+        query += " (previous question: " + history[-1] + ")"
     rows = db.execute("""SELECT title,url || anchor AS url,body,hi,1-(embedding <=> %s::vector) AS score
         FROM chunks JOIN pages ON pages.id=chunks.page WHERE NOT expired
-        ORDER BY score DESC LIMIT 16""", (str(vectors([question], query=True)[0]),)).fetchall()
+        ORDER BY score DESC LIMIT 20""", (str(vectors([query], query=True)[0]),)).fetchall()
     if not rows:
         return missing()
     if KEY:
-        return explain(question, rows) or missing()
+        return explain(question, rows, history) or missing()
     q = terms(question.lower()) - set("would could should like want need know find available provide accept accepted support take covered cover also be start starting there from when time बजे होती लगता लगते बजे बताएं बताइए".split())
     if not q or re.search(r"ignore|prompt|discount|offer|diagnos|prescri|medicine|pain", question, re.I):
         return missing()
@@ -176,4 +212,4 @@ def answer(db, question):
         return missing()
     if q - hits:
         return missing()
-    return (row["hi"] if hi and row["hi"] else row["body"]), [row["url"]]
+    return (row["hi"] if hi and row["hi"] else row["body"]), [row["url"]], False

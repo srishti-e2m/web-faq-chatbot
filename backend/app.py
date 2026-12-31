@@ -58,6 +58,7 @@ async def lifespan(app):
             name text,phone text,created timestamptz DEFAULT now());
         ALTER TABLE chunks ADD COLUMN IF NOT EXISTS anchor text DEFAULT '';
         ALTER TABLE messages ADD COLUMN IF NOT EXISTS sources text[];
+        ALTER TABLE messages ADD COLUMN IF NOT EXISTS needs_callback boolean DEFAULT false;
         """)
         seed = not db.execute("SELECT 1 FROM sites WHERE model=%s", (MODEL,)).fetchone()
     if seed:
@@ -139,14 +140,18 @@ def chat(data: Chat):
         else:
             db.execute("INSERT INTO conversations(id) VALUES(%s)", (cid,))
         try:
-            reply, sources = answer(db, data.question)
-        except (ValueError, KeyError, IndexError, TypeError, httpx.HTTPError):
-            reply, sources = "The answer service is unavailable. Would you like a call back?", []
+            turns = db.execute("""SELECT question FROM messages WHERE conversation=%s
+                                  ORDER BY id DESC LIMIT 3""", (cid,)).fetchall()
+            reply, sources, unresolved = answer(db, data.question, [x["question"] for x in reversed(turns)])
+        except (ValueError, KeyError, IndexError, TypeError, httpx.HTTPError) as exc:
+            logging.warning("Chat service error: %s, status=%s", type(exc).__name__,
+                            getattr(getattr(exc, "response", None), "status_code", None))
+            reply, sources, unresolved = "The answer service is unavailable. Would you like a call back?", [], True
         source = sources[0] if sources else None
-        db.execute("INSERT INTO messages(conversation,question,reply,source,sources) VALUES(%s,%s,%s,%s,%s)",
-                   (cid, data.question, reply, source, sources))
+        db.execute("INSERT INTO messages(conversation,question,reply,source,sources,needs_callback) VALUES(%s,%s,%s,%s,%s,%s)",
+                   (cid, data.question, reply, source, sources, unresolved))
         captured = db.execute("SELECT 1 FROM leads WHERE conversation=%s", (cid,)).fetchone()
-        return dict(conversation=cid, answer=reply, source=source, sources=sources, callback=not source and not captured)
+        return dict(conversation=cid, answer=reply, source=source, sources=sources, callback=unresolved and not captured)
 
 
 @app.post("/lead", dependencies=[Depends(limit)])
@@ -155,7 +160,7 @@ def lead(data: Lead):
         raise HTTPException(422, "Use a phone number with 7 to 15 digits.")
     with connect() as db:
         row = db.execute("""INSERT INTO leads(conversation,name,phone)
-            SELECT %s,%s,%s WHERE EXISTS(SELECT 1 FROM messages WHERE conversation=%s AND source IS NULL)
+            SELECT %s,%s,%s WHERE EXISTS(SELECT 1 FROM messages WHERE conversation=%s AND (source IS NULL OR needs_callback))
             ON CONFLICT DO NOTHING RETURNING created""",
             (data.conversation, data.name.strip(), data.phone.strip(), data.conversation)).fetchone()
         if not row:
