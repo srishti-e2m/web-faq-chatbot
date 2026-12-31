@@ -101,7 +101,7 @@ def discover(start):
             heading = main.h1 or doc.title
             title = heading.get_text(" ", strip=True) if heading else path
             parts = []
-            for p in main.select("p,li,dd,tr") + doc.select(".guide article p") or [main]:
+            for p in main.select("p,li,dd,tr") + doc.select(".guide article p,article.owner p") or [main]:
                 content = p.get_text(" ", strip=True)
                 article = p.find_parent("article")
                 anchor = ""

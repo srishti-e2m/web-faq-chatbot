@@ -9,6 +9,7 @@
     *{box-sizing:border-box}button,input{font:inherit;border:none;border-radius:14px;padding:10px 13px}
     button{background:#12584f;color:white;cursor:pointer}button:disabled{opacity:.55}
     #launch{border-radius:40px;padding:15px 23px;box-shadow:0 6px 25px #163c3730}
+    @media(max-width:760px){#launch{font-size:14px;padding:11px 16px}}
     section{background:#f7f9f6;border-radius:24px;width:min(360px,calc(100vw - 40px));height:min(535px,calc(100dvh - 40px));box-shadow:0 16px 60px #143d3838;border:1px solid #143d3815;overflow:hidden}
     section:not([hidden]){display:flex;flex-direction:column}
     header{display:flex;align-items:center;gap:12px;background:#12584f;color:white;padding:17px}
@@ -31,11 +32,22 @@
   const $ = selector => root.querySelector(selector)
   const log = $('article'), ask = $('#ask')
   let conversation, pending = false, saved = false
+  const inline = document.querySelector('[data-chat]')
+  let inlineVisible = false
+  if(inline) new IntersectionObserver(([entry])=>{
+    inlineVisible = entry.isIntersecting
+    $('#launch').hidden = inlineVisible || !$('section').hidden
+  }).observe(inline)
   function show(open) {
     $('section').hidden = !open
-    $('#launch').hidden = open
+    $('#launch').hidden = open || inlineVisible
   }
-  window.openPearl = $('#launch').onclick = () => show(true)
+  window.openPearl = question => {
+    show(true)
+    if(question) send(question)
+    else ask.elements[0].focus()
+  }
+  $('#launch').onclick = () => window.openPearl()
   $('header button').onclick = () => show(false)
   if(script.dataset.open === 'true' && innerWidth >= 1150) show(true)
   function bubble(text, user=false) {
