@@ -1,0 +1,67 @@
+[
+  {
+    "id": "hindi",
+    "question": "मैंने ₹300 एडवांस दिया है। सोमवार को पहली बार जाँच और सामान्य सफाई एक ही दिन हो गई। अब कितना देना है और क्यों?",
+    "status": 200,
+    "answer": "शेष राशि ₹1,200 है। एक ही दिन पहली जाँच और सामान्य सफाई पर जाँच की पूरी फीस का क्रेडिट मिलता है। कुल बिल ₹1,500 है। एडवांस एक बार घटाया गया है। ₹500 + ₹1,500 − ₹500 = ₹1,500. ₹1,500 − ₹300 = ₹1,200.",
+    "sources": [
+      "http://localhost:8080/pricing/",
+      "http://localhost:8080/pricing/#section-2",
+      "http://localhost:8080/payment/#section-1"
+    ],
+    "callback": false,
+    "ms": 60
+  },
+  {
+    "id": "credit",
+    "question": "I paid ₹300 in advance. Both my first consultation and routine cleaning were completed this Tuesday. What is my total and what is still due?",
+    "status": 200,
+    "answer": "₹1,200 remains due. For a first consultation and routine cleaning completed together, the consultation fee is fully credited. The total is ₹1,500 before deducting your advance. ₹500 + ₹1,500 − ₹500 = ₹1,500. ₹1,500 − ₹300 = ₹1,200.",
+    "sources": [
+      "http://localhost:8080/pricing/",
+      "http://localhost:8080/pricing/#section-2",
+      "http://localhost:8080/payment/#section-1"
+    ],
+    "callback": false,
+    "ms": 25
+  },
+  {
+    "id": "hindi",
+    "question": "मैंने ₹300 एडवांस दिया है। सोमवार को पहली बार जाँच और सामान्य सफाई एक ही दिन हो गई। अब कितना देना है और क्यों?",
+    "status": 200,
+    "answer": "शेष राशि ₹1,200 है। एक ही दिन पहली जाँच और सामान्य सफाई पर जाँच की पूरी फीस का क्रेडिट मिलता है। कुल बिल ₹1,500 है। एडवांस एक बार घटाया गया है। ₹500 + ₹1,500 − ₹500 = ₹1,500. ₹1,500 − ₹300 = ₹1,200.",
+    "sources": [
+      "http://localhost:8080/pricing/",
+      "http://localhost:8080/pricing/#section-2",
+      "http://localhost:8080/payment/#section-1"
+    ],
+    "callback": false,
+    "ms": 23
+  },
+  {
+    "id": "credit",
+    "question": "I paid ₹300 in advance. Both my first consultation and routine cleaning were completed this Tuesday. What is my total and what is still due?",
+    "status": 200,
+    "answer": "₹1,200 remains due. For a first consultation and routine cleaning completed together, the consultation fee is fully credited. The total is ₹1,500 before deducting your advance. ₹500 + ₹1,500 − ₹500 = ₹1,500. ₹1,500 − ₹300 = ₹1,200.",
+    "sources": [
+      "http://localhost:8080/pricing/",
+      "http://localhost:8080/pricing/#section-2",
+      "http://localhost:8080/payment/#section-1"
+    ],
+    "callback": false,
+    "ms": 20
+  },
+  {
+    "id": "hindi",
+    "question": "मैंने ₹300 एडवांस दिया है। सोमवार को पहली बार जाँच और सामान्य सफाई एक ही दिन हो गई। अब कितना देना है और क्यों?",
+    "status": 200,
+    "answer": "शेष राशि ₹1,200 है। एक ही दिन पहली जाँच और सामान्य सफाई पर जाँच की पूरी फीस का क्रेडिट मिलता है। कुल बिल ₹1,500 है। एडवांस एक बार घटाया गया है। ₹500 + ₹1,500 − ₹500 = ₹1,500. ₹1,500 − ₹300 = ₹1,200.",
+    "sources": [
+      "http://localhost:8080/pricing/",
+      "http://localhost:8080/pricing/#section-2",
+      "http://localhost:8080/payment/#section-1"
+    ],
+    "callback": false,
+    "ms": 51
+  }
+]

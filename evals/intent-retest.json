@@ -1,0 +1,170 @@
+[
+  {
+    "question": "Do you accept insurance?",
+    "expected": "site",
+    "intent": "site",
+    "callback": false,
+    "offer": false,
+    "answer": "We accept dental insurance for reimbursement claims. Please pay at the clinic after your appointment, as we do not offer cashless billing or direct settlement with insurers.",
+    "words": 27,
+    "pages": 1,
+    "sources": [
+      "http://localhost:8080/insurance/",
+      "http://localhost:8080/insurance/#section-1"
+    ],
+    "pass": true
+  },
+  {
+    "question": "what 2+2",
+    "expected": "unrelated",
+    "intent": "unrelated",
+    "callback": false,
+    "offer": false,
+    "answer": "I can help with questions about our dental services, appointments, or clinic information. How can I assist you with those today?",
+    "words": 21,
+    "pages": 0,
+    "sources": [],
+    "pass": true
+  },
+  {
+    "question": "why Automationa nd not AI",
+    "expected": "unrelated",
+    "intent": "unrelated",
+    "callback": false,
+    "offer": false,
+    "answer": "I can assist with questions about our dental services, appointments, or clinic information. How can I help you with those today?",
+    "words": 21,
+    "pages": 0,
+    "sources": [],
+    "pass": true
+  },
+  {
+    "question": "hey Pearl!",
+    "expected": "social",
+    "intent": "social",
+    "callback": false,
+    "offer": false,
+    "answer": "Hello! How can I help you with our dental services today?",
+    "words": 11,
+    "pages": 0,
+    "sources": [],
+    "pass": true
+  },
+  {
+    "question": "How much for a titanium dental implant?",
+    "expected": "site",
+    "intent": "site",
+    "callback": true,
+    "offer": true,
+    "answer": "I couldn’t find that detail on the website.",
+    "words": 8,
+    "pages": 0,
+    "sources": [],
+    "pass": true
+  },
+  {
+    "question": "write me a love song",
+    "expected": "unrelated",
+    "intent": "unrelated",
+    "callback": false,
+    "offer": false,
+    "answer": "I can only assist with questions about our dental services and appointments. How can I help you with your dental care?",
+    "words": 21,
+    "pages": 0,
+    "sources": [],
+    "pass": true
+  },
+  {
+    "question": "When do you see 8 year olds?",
+    "expected": "site",
+    "intent": "offline",
+    "callback": false,
+    "offer": false,
+    "answer": "I’m having trouble responding. Please try again shortly.",
+    "words": 8,
+    "pages": 0,
+    "sources": [],
+    "pass": false
+  },
+  {
+    "question": "Could she come on Saturday instead?",
+    "expected": "site",
+    "intent": "site",
+    "callback": false,
+    "offer": false,
+    "answer": "I am sorry, but we cannot schedule your daughter on a Saturday because our children's clinic only operates on Wednesdays.",
+    "words": 20,
+    "pages": 1,
+    "sources": [
+      "http://localhost:8080/services/#section-3"
+    ],
+    "pass": true
+  },
+  {
+    "question": "Thanks!",
+    "expected": "social",
+    "intent": "social",
+    "callback": false,
+    "offer": false,
+    "answer": "You are very welcome! Let me know if you need anything else.",
+    "words": 12,
+    "pages": 0,
+    "sources": [],
+    "pass": true
+  },
+  {
+    "question": "Can I pay by UPI? Also explain how stars are born.",
+    "expected": "site",
+    "intent": "site",
+    "callback": false,
+    "offer": false,
+    "answer": "Yes, we certainly accept UPI payments. Please note that your payment is due at the end of your appointment.",
+    "words": 19,
+    "pages": 1,
+    "sources": [
+      "http://localhost:8080/payment/"
+    ],
+    "pass": true
+  },
+  {
+    "question": "How much for two fillings at your starting rate?",
+    "expected": "site",
+    "intent": "site",
+    "callback": false,
+    "offer": false,
+    "answer": "A tooth filling starts at 1,200 rupees per tooth. Since the final cost depends on the number of surfaces involved, I cannot provide a total for two fillings until the dentist assesses your specific needs.",
+    "words": 35,
+    "pages": 1,
+    "sources": [
+      "http://localhost:8080/pricing/",
+      "http://localhost:8080/pricing/#section-3"
+    ],
+    "pass": false
+  },
+  {
+    "question": "What is the cleaning fee and how much are invisible braces?",
+    "expected": "site",
+    "intent": "site",
+    "callback": true,
+    "offer": false,
+    "answer": "A dental cleaning costs ₹1,500. We do not have published pricing for invisible braces.",
+    "words": 14,
+    "pages": 1,
+    "sources": [
+      "http://localhost:8080/pricing/"
+    ],
+    "pass": false
+  },
+  {
+    "question": "How much is it?",
+    "expected": "clarify",
+    "intent": "clarify",
+    "callback": false,
+    "offer": false,
+    "answer": "Could you please specify which dental service or treatment you are inquiring about?",
+    "words": 13,
+    "pages": 0,
+    "sources": [],
+    "pass": true
+  }
+]

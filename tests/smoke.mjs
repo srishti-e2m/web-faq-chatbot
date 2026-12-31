@@ -25,15 +25,14 @@ for(const [question,path] of [
   console.log(question,result.source)
   assert.equal(result.source,path?site+'/'+path+'/':null)
   if(path) assert.equal((await fetch(result.source)).status,200)
-  else assert.ok(result.callback)
+  else assert.equal(result.callback,false,'Offline mode cannot infer callback intent')
   if(question.startsWith('श')) assert.match(result.answer,/शनिवार/)
 }
 const lead={conversation,name:'Demo Visitor',phone:'202-555-0114'}
 await api('lead',{...lead,phone:'123'},false,422)
-await api('lead',lead)
 await api('lead',lead,false,409)
 const d=await api('dashboard',null,true)
 assert.equal(d.pages.find(p=>p.expired).chunks,0)
-assert.ok(d.leads.some(l=>l.conversation===conversation))
+assert.ok(!d.leads.some(l=>l.conversation===conversation))
 assert.equal(d.chats.find(c=>c.conversation===conversation).turns.length,10)
 console.log('Passed')

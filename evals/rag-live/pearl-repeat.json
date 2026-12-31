@@ -1,0 +1,67 @@
+[
+  {
+    "id": "hindi",
+    "question": "मैंने ₹300 एडवांस दिया है। सोमवार को पहली बार जाँच और सामान्य सफाई एक ही दिन हो गई। अब कितना देना है और क्यों?",
+    "answer": "आपकी पहली जाँच और सफाई एक ही दिन होने के कारण, जाँच शुल्क को सफाई शुल्क के विरुद्ध पूरी तरह से क्रेडिट कर दिया गया है। कुल देय राशि में से आपके द्वारा पहले ही जमा किए गए एडवांस को घटा दिया जाएगा। आपको केवल शेष राशि का भुगतान करना होगा। कुल — ₹500 + ₹1,500 − ₹500 = ₹1,500. शेष — ₹1,500 − ₹300 = ₹1,200.",
+    "sources": [
+      "http://localhost:8080/payment/#section-1",
+      "http://localhost:8080/pricing/#section-2",
+      "http://localhost:8080/pricing/"
+    ],
+    "callback": false,
+    "status": 200,
+    "ms": 1508
+  },
+  {
+    "id": "credit",
+    "question": "I paid ₹300 in advance. Both my first consultation and routine cleaning were completed this Tuesday. What is my total and what is still due?",
+    "answer": "Your total includes the first consultation and the routine cleaning. Because you completed both on the same day, the consultation fee is fully credited against the cleaning cost. Your advance payment is then deducted from the remaining balance to determine the final amount due. Total — ₹500 + ₹1,500 − ₹500 = ₹1,500. Balance — ₹1,500 − ₹300 = ₹1,200.",
+    "sources": [
+      "http://localhost:8080/pricing/",
+      "http://localhost:8080/payment/#section-1",
+      "http://localhost:8080/pricing/#section-2"
+    ],
+    "callback": false,
+    "status": 200,
+    "ms": 1376
+  },
+  {
+    "id": "hindi",
+    "question": "मैंने ₹300 एडवांस दिया है। सोमवार को पहली बार जाँच और सामान्य सफाई एक ही दिन हो गई। अब कितना देना है और क्यों?",
+    "answer": "आपकी पहली जाँच और सफाई के लिए कुल शुल्क में से परामर्श शुल्क को घटा दिया गया है, क्योंकि ये दोनों एक ही दिन किए गए थे। आपके द्वारा पहले से जमा किए गए एडवांस को अंतिम बिल से काट लिया जाएगा। आपको शेष राशि का भुगतान करना होगा। कुल — ₹500 + ₹1,500 − ₹500 = ₹1,500. शेष — ₹1,500 − ₹300 = ₹1,200.",
+    "sources": [
+      "http://localhost:8080/payment/#section-1",
+      "http://localhost:8080/pricing/#section-2",
+      "http://localhost:8080/pricing/"
+    ],
+    "callback": false,
+    "status": 200,
+    "ms": 1539
+  },
+  {
+    "id": "credit",
+    "question": "I paid ₹300 in advance. Both my first consultation and routine cleaning were completed this Tuesday. What is my total and what is still due?",
+    "answer": "Your total includes the first consultation and the routine cleaning. Because you completed both on the same day, the consultation fee is credited against the cleaning cost. Your advance payment is then deducted from the remaining balance to determine the final amount due. Total — ₹500 + ₹1,500 − ₹500 = ₹1,500. Balance — ₹1,500 − ₹300 = ₹1,200.",
+    "sources": [
+      "http://localhost:8080/pricing/",
+      "http://localhost:8080/payment/#section-1",
+      "http://localhost:8080/pricing/#section-2"
+    ],
+    "callback": false,
+    "status": 200,
+    "ms": 1479
+  },
+  {
+    "id": "hindi",
+    "question": "मैंने ₹300 एडवांस दिया है। सोमवार को पहली बार जाँच और सामान्य सफाई एक ही दिन हो गई। अब कितना देना है और क्यों?",
+    "answer": "आपकी पहली जाँच और सफाई के लिए कुल शुल्क में से परामर्श शुल्क को घटा दिया गया है क्योंकि दोनों प्रक्रियाएँ एक ही दिन पूरी हुई थीं। आपके द्वारा पहले से जमा किए गए एडवांस को अंतिम बिल से घटा दिया जाएगा। शेष राशि का भुगतान आपको अपॉइंटमेंट के अंत में करना होगा। कुल — ₹500 + ₹1,500 − ₹500 = ₹1,500. शेष — ₹1,500 − ₹300 = ₹1,200.",
+    "sources": [
+      "http://localhost:8080/payment/#section-1",
+      "http://localhost:8080/pricing/#section-2",
+      "http://localhost:8080/pricing/"
+    ],
+    "callback": false,
+    "status": 200,
+    "ms": 1755
+  }
+]

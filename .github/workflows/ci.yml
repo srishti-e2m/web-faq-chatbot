@@ -15,6 +15,9 @@ jobs:
       - run: docker compose up -d --build
       - run: curl -fsS --retry 15 --retry-all-errors --retry-delay 2 http://127.0.0.1:8000/health
       - run: node tests/smoke.mjs
+      - run: node tests/policy-regression.mjs
+      - run: docker compose exec -T api python - < tests/model_checks.py
+      - run: docker compose exec -T api python - < tests/intent_checks.py
       - run: npm install --no-save --no-package-lock playwright@1.56.1
       - run: node tests/browser.mjs
       - if: failure()

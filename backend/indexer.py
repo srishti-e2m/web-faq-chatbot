@@ -7,44 +7,44 @@ from urllib.parse import urljoin, urlsplit
 import httpx
 from bs4 import BeautifulSoup
 from defusedxml import ElementTree
+from gemini import KEY, MODEL, CHAT, embed, explain, classify
 
 SITE = os.environ["SITE_URL"].rstrip("/")
 ORIGIN = os.environ.get("CRAWL_ORIGIN", SITE).rstrip("/")
-from gemini import KEY, MODEL, embed, explain
-ALIASES = {
-    "hours": "open opening closed close timings timing sunday sundays saturday weekend weekends weekday weekdays monday tuesday wednesday thursday friday holiday holidays कब खुलता खुले समय शनिवार रविवार",
-    "pricing": "cost costs price prices pricing charge charges fee fees much rate rates कितने कितना कीमत खर्च पैसे",
-    "cleaning": "clean cleanings scaling सफाई",
-    "whitening": "whiten सफेदी",
-    "insurance": "insured insurer claim claims cashless बीमा",
-    "book": "appointment appointments booking schedule बुक अपॉइंटमेंट",
-    "location": "located where address पता कहाँ",
-    "payment": "pay payments upi cash cards card भुगतान",
-    "children": "kids child pediatric बच्चे बच्चों",
-    "filling": "fillings फिलिंग",
-    "consultation": "consult जाँच",
-    "parking": "park पार्किंग",
-    "services": "treatments procedures सेवा सेवाएं",
-}
-LOOKUP = {word: key for key, words in ALIASES.items() for word in words.split()}
-STOP = set("a an the to what are your our you do does it is how can i at in for on of about my me please tell have there clinic dental pearl dentist teeth tooth get and any with muchly को का की के है हैं पर मैं में क्या आप आपके मुझे और दाँतों क्लिनिक".split())
+INDEX_VERSION = MODEL + ":512:passages-v3"
+TOP_K = 10
+STOP = set("a an the to what are your our you do does it is how can i at in for on of about my me please tell have there get and any with much do accept offer price को का की के है हैं पर मैं में क्या आप आपके मुझे और कितने बजे".split())
 
 
-def terms(s):
-    s = s.replace("कितने बजे", "समय").replace("how much", "price")
-    return {LOOKUP.get(t, t) for t in re.findall(r"[a-z0-9]+|[\u0900-\u0963]+", s.lower()) if t not in STOP}
+def terms(text):
+    return set(re.findall(r"[a-z0-9]+|[\u0900-\u0963]+", text.lower())) - STOP
 
 
-def vectors(texts, query=False):
+def vectors(texts, query=False, title=None):
     if KEY:
-        return embed(texts, query)
+        return embed(texts, query=query, title=title)
+    # Offline smoke-test mode only. No model is called, and answers are exact extracts.
     result = []
-    for t in texts:
+    for text in texts:
         v = [0] * 512
-        for w in terms(t) or {"_"}:
-            v[int(hashlib.sha256(w.encode()).hexdigest(), 16) % 512] = 1
+        for token in terms(text) or {"_"}:
+            v[int(hashlib.sha256(token.encode()).hexdigest(), 16) % 512] = 1
         result.append(v)
     return result
+
+
+def split_passage(text, limit=800, overlap=100):
+    while len(text) > limit:
+        end = text.rfind(". ", limit // 2, limit) + 1
+        if not end:
+            end = text.rfind(" ", limit // 2, limit)
+        if end < 0:
+            end = limit
+        yield text[:end].strip()
+        start = text.find(" ", end - overlap, end)
+        text = text[start+1 if start >= 0 else end:].strip()
+    if text:
+        yield text
 
 
 def path_for(url):
@@ -110,8 +110,8 @@ def discover(start):
                     if re.fullmatch(r"section-\d+", article.get("id", "")):
                         anchor = "#" + article["id"]
                 if len(content) >= 10:
-                    for i in range(0, len(content), 800):
-                        parts.append((content[i:i+800], p.get("data-hi", "") if len(content) <= 800 else "", anchor))
+                    for passage in split_passage(content):
+                        parts.append((passage, p.get("data-hi", "") if len(content) <= 800 else "", anchor))
             if parts:
                 yield url, title, expired, parts
 
@@ -123,7 +123,7 @@ def index(db, start):
     for url, title, expired, parts in discover(start):
         count += 1
         urls.append(url)
-        digest = hashlib.sha256(repr((MODEL, title, expired, parts)).encode()).hexdigest()
+        digest = hashlib.sha256(repr((INDEX_VERSION, title, expired, parts)).encode()).hexdigest()
         row = db.execute("""INSERT INTO pages(url,title,digest,expired) VALUES(%s,%s,%s,%s)
             ON CONFLICT(url) DO UPDATE SET title=excluded.title,digest=excluded.digest,
             expired=excluded.expired,updated=now() WHERE pages.digest<>excluded.digest RETURNING id""",
@@ -137,7 +137,7 @@ def index(db, start):
         total += len(parts)
         if total > 300:
             raise ValueError("Too many chunks for one import.")
-        embeddings = vectors([title + " " + t for t, _, _ in parts])
+        embeddings = vectors([t if KEY else title + " " + t + " " + hi for t, hi, _ in parts], title=title)
         with db.cursor() as cur:
             cur.executemany("INSERT INTO chunks(page,body,hi,embedding,anchor) VALUES(%s,%s,%s,%s::vector,%s)",
                             [(row["id"], t, hi, str(v), a) for (t, hi, a), v in zip(parts, embeddings, strict=True)])
@@ -145,35 +145,76 @@ def index(db, start):
         raise ValueError("No readable pages found.")
     db.execute("DELETE FROM pages WHERE NOT (url=ANY(%s))", (urls,))
     db.execute("""INSERT INTO sites VALUES(1,%s,%s,now()) ON CONFLICT(id) DO UPDATE
-               SET start=excluded.start,model=excluded.model,checked=now()""", (start, MODEL))
+               SET start=excluded.start,model=excluded.model,checked=now()""", (start, INDEX_VERSION))
     return {"pages": count, "changed": changed}
 
+def retrieve(db, question, history, trace):
+    queries = [question]
+    if history and KEY:
+        queries.append("Previous visitor questions: " + " / ".join(history[-2:]) + "\nCurrent: " + question)
+    embeddings = vectors(queries, query=True)
+    if len(embeddings) != len(queries):
+        raise ValueError("Embedding count mismatch")
+    trace.update(queries=queries, dimensions=512, metric="cosine", top_k=TOP_K)
+    # Always search the literal query. A second search helps resolve short follow-ups.
+    # Keep the strongest cosine score per passage across the two searches.
+    candidates = {}
+    for i, vector in enumerate(embeddings):
+        rows = db.execute("""SELECT title,url || anchor AS url,body,hi,
+            1-(embedding <=> %s::vector) AS score
+            FROM chunks JOIN pages ON pages.id=chunks.page WHERE NOT expired
+            ORDER BY score DESC, url, body LIMIT %s""", (str(vector), TOP_K)).fetchall()
+        for row in rows:
+            key = (row["url"], row["body"])
+            if key not in candidates or row["score"] > candidates[key]["score"]:
+                candidates[key] = dict(row, query=i)
+    ranked = sorted(candidates.values(), key=lambda r: -r["score"])[:TOP_K]
+    trace["passages"] = [
+        dict(id=i,title=r["title"],url=r["url"],body=r["body"],score=round(r["score"],6),query=r["query"])
+        for i,r in enumerate(ranked)]
+    return ranked
 
-def answer(db, question):
+
+def answer(db, question, history=(), trace=None, previous_reply=""):
+    trace = {} if trace is None else trace
+    trace.update(index=INDEX_VERSION, generator=CHAT if KEY else None, cited=[], state="no index")
     hi = bool(re.search("[\u0900-\u097f]", question))
-    fallback = ("वेबसाइट पर यह जानकारी नहीं मिली। क्या हम आपको फ़ोन करें?" if hi else
-                "I couldn't find that on the clinic website. Would you like a call back?")
-    def missing():
-        return fallback, []
-    if not db.execute("SELECT 1 FROM sites WHERE model=%s", (MODEL,)).fetchone():
-        return missing()
-    rows = db.execute("""SELECT title,url || anchor AS url,body,hi,1-(embedding <=> %s::vector) AS score
-        FROM chunks JOIN pages ON pages.id=chunks.page WHERE NOT expired
-        ORDER BY score DESC LIMIT 16""", (str(vectors([question], query=True)[0]),)).fetchall()
-    if not rows:
-        return missing()
+    trace["intent"] = "offline"
     if KEY:
-        return explain(question, rows) or missing()
-    q = terms(question.lower()) - set("would could should like want need know find available provide accept accepted support take covered cover also be start starting there from when time बजे होती लगता लगते बजे बताएं बताइए".split())
-    if not q or re.search(r"ignore|prompt|discount|offer|diagnos|prescri|medicine|pain", question, re.I):
-        return missing()
-    def rank(r):
-        matches = terms(r["title"] + " " + r["body"]) & q
-        return len(matches), len(terms(r["title"]) & q), bool(r["hi"]), r["score"]
-    row = max(rows, key=rank)
-    hits = terms(row["title"] + " " + row["body"]) & q
-    if not hits.intersection(set(ALIASES) | {"cancel","reschedule","bring","first","visit","ramp","lift"}):
-        return missing()
-    if q - hits:
-        return missing()
-    return (row["hi"] if hi and row["hi"] else row["body"]), [row["url"]]
+        titles = db.execute("SELECT DISTINCT title FROM pages WHERE NOT expired ORDER BY title LIMIT 50").fetchall()
+        trace["state"] = "classifying"
+        route = classify(question,history,[r["title"] for r in titles],previous_reply)
+        intent = route["intent"]
+        trace.update(intent=intent,language=route["language"],state="direct")
+        if intent != "site":
+            return route["reply"].strip(), [], intent=="contact"
+        hi = route["language"]=="hi"
+        if not route["follow_up"]:
+            history = ()
+        fragment = route["search"].strip()
+        trace["search"] = fragment if route.get("mixed") and fragment and fragment in question else question
+    fallback = ("मुझे वेबसाइट पर इसकी जानकारी नहीं मिली।" if hi else
+                "I couldn’t find that detail on the website.")
+    if not db.execute("SELECT 1 FROM sites WHERE model=%s", (INDEX_VERSION,)).fetchone():
+        trace["state"]="no index"
+        return "The website index isn’t ready. Please try again shortly.", [], False
+    trace["state"] = "retrieving"
+    search = trace.get("search",question)
+    rows = retrieve(db, search, history, trace)
+    if KEY and rows:
+        trace["state"] = "generating"
+        result = explain(search, rows, history, trace=trace)
+        if result:
+            trace["state"] = "partial" if result[2] else "answered"
+            return result
+    elif not KEY:
+        q = terms(question)
+        order = sorted(enumerate(rows),key=lambda item: (
+            not q.issubset(terms(item[1]["body"]+" "+item[1]["hi"])),
+            "#" in item[1]["url"], -item[1]["score"]))
+        for i,row in order:
+            if q and q <= terms(row["title"]+" "+row["body"]+" "+row["hi"]):
+                trace.update(cited=[i],state="offline extract")
+                return (row["hi"] if hi and row["hi"] else row["body"]), [row["url"]], False
+    trace["state"] = "abstained"
+    return fallback, [], bool(KEY)

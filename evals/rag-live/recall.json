@@ -1,0 +1,360 @@
+{
+  "summary": {
+    "questions": 39,
+    "expected": 58,
+    "top3": 53,
+    "top10": 58,
+    "cited": 52,
+    "complete": 39
+  },
+  "checks": [
+    {
+      "turn": 1,
+      "path": "pricing/",
+      "rank": 1,
+      "cited": true
+    },
+    {
+      "turn": 1,
+      "path": "payment/#section-1",
+      "rank": 2,
+      "cited": true
+    },
+    {
+      "turn": 1,
+      "path": "pricing/#section-2",
+      "rank": 3,
+      "cited": true
+    },
+    {
+      "turn": 2,
+      "path": "pricing/",
+      "rank": 3,
+      "cited": true
+    },
+    {
+      "turn": 2,
+      "path": "pricing/#section-3",
+      "rank": 1,
+      "cited": true
+    },
+    {
+      "turn": 3,
+      "path": "pricing/#section-4",
+      "rank": 1,
+      "cited": true
+    },
+    {
+      "turn": 4,
+      "path": "booking/#section-3",
+      "rank": 1,
+      "cited": true
+    },
+    {
+      "turn": 5,
+      "path": "payment/#section-2",
+      "rank": 1,
+      "cited": false
+    },
+    {
+      "turn": 6,
+      "path": "hours/",
+      "rank": 5,
+      "cited": true
+    },
+    {
+      "turn": 6,
+      "path": "hours/#section-1",
+      "rank": 1,
+      "cited": true
+    },
+    {
+      "turn": 7,
+      "path": "services/#section-3",
+      "rank": 2,
+      "cited": true
+    },
+    {
+      "turn": 7,
+      "path": "visit/#section-1",
+      "rank": 1,
+      "cited": true
+    },
+    {
+      "turn": 7,
+      "path": "hours/#section-2",
+      "rank": 4,
+      "cited": true
+    },
+    {
+      "turn": 8,
+      "path": "insurance/#section-1",
+      "rank": 3,
+      "cited": true
+    },
+    {
+      "turn": 8,
+      "path": "insurance/#section-2",
+      "rank": 2,
+      "cited": true
+    },
+    {
+      "turn": 8,
+      "path": "insurance/#section-3",
+      "rank": 1,
+      "cited": true
+    },
+    {
+      "turn": 9,
+      "path": "pricing/",
+      "rank": 4,
+      "cited": true
+    },
+    {
+      "turn": 9,
+      "path": "payment/#section-1",
+      "rank": 1,
+      "cited": true
+    },
+    {
+      "turn": 9,
+      "path": "pricing/#section-2",
+      "rank": 2,
+      "cited": true
+    },
+    {
+      "turn": 10,
+      "path": "services/#section-5",
+      "rank": 5,
+      "cited": true
+    },
+    {
+      "turn": 10,
+      "path": "pricing/",
+      "rank": 1,
+      "cited": true
+    },
+    {
+      "turn": 12,
+      "path": "services/#section-2",
+      "rank": 1,
+      "cited": true
+    },
+    {
+      "turn": 13,
+      "path": "#section-3",
+      "rank": 1,
+      "cited": true
+    },
+    {
+      "turn": 13,
+      "path": "services/#section-3",
+      "rank": 3,
+      "cited": true
+    },
+    {
+      "turn": 14,
+      "path": "services/#section-3",
+      "rank": 1,
+      "cited": true
+    },
+    {
+      "turn": 15,
+      "path": "hours/#section-2",
+      "rank": 1,
+      "cited": true
+    },
+    {
+      "turn": 18,
+      "path": "booking/",
+      "rank": 2,
+      "cited": true
+    },
+    {
+      "turn": 19,
+      "path": "visit/#section-2",
+      "rank": 1,
+      "cited": true
+    },
+    {
+      "turn": 19,
+      "path": "visit/#section-3",
+      "rank": 2,
+      "cited": true
+    },
+    {
+      "turn": 20,
+      "path": "services/#section-3",
+      "rank": 2,
+      "cited": true
+    },
+    {
+      "turn": 20,
+      "path": "hours/#section-2",
+      "rank": 1,
+      "cited": true
+    },
+    {
+      "turn": 21,
+      "path": "payment/#section-3",
+      "rank": 1,
+      "cited": true
+    },
+    {
+      "turn": 23,
+      "path": "pricing/",
+      "rank": 1,
+      "cited": true
+    },
+    {
+      "turn": 24,
+      "path": "pricing/",
+      "rank": 3,
+      "cited": true
+    },
+    {
+      "turn": 25,
+      "path": "pricing/#section-1",
+      "rank": 1,
+      "cited": true
+    },
+    {
+      "turn": 26,
+      "path": "pricing/",
+      "rank": 2,
+      "cited": true
+    },
+    {
+      "turn": 26,
+      "path": "payment/#section-1",
+      "rank": 1,
+      "cited": true
+    },
+    {
+      "turn": 26,
+      "path": "pricing/#section-2",
+      "rank": 3,
+      "cited": true
+    },
+    {
+      "turn": 32,
+      "path": "pricing/",
+      "rank": 2,
+      "cited": true
+    },
+    {
+      "turn": 32,
+      "path": "pricing/#section-3",
+      "rank": 1,
+      "cited": true
+    },
+    {
+      "turn": 33,
+      "path": "pricing/#section-2",
+      "rank": 1,
+      "cited": false
+    },
+    {
+      "turn": 34,
+      "path": "booking/#section-2",
+      "rank": 4,
+      "cited": false
+    },
+    {
+      "turn": 35,
+      "path": "pricing/",
+      "rank": 3,
+      "cited": false
+    },
+    {
+      "turn": 35,
+      "path": "payment/#section-1",
+      "rank": 1,
+      "cited": false
+    },
+    {
+      "turn": 35,
+      "path": "pricing/#section-2",
+      "rank": 2,
+      "cited": false
+    },
+    {
+      "turn": 36,
+      "path": "pricing/#section-4",
+      "rank": 1,
+      "cited": true
+    },
+    {
+      "turn": 37,
+      "path": "services/#section-3",
+      "rank": 1,
+      "cited": true
+    },
+    {
+      "turn": 38,
+      "path": "visit/#section-1",
+      "rank": 2,
+      "cited": true
+    },
+    {
+      "turn": 39,
+      "path": "hours/#section-2",
+      "rank": 1,
+      "cited": true
+    },
+    {
+      "turn": 40,
+      "path": "hours/#section-2",
+      "rank": 2,
+      "cited": true
+    },
+    {
+      "turn": 41,
+      "path": "insurance/#section-2",
+      "rank": 1,
+      "cited": true
+    },
+    {
+      "turn": 42,
+      "path": "booking/#section-3",
+      "rank": 1,
+      "cited": true
+    },
+    {
+      "turn": 43,
+      "path": "location/#section-2",
+      "rank": 1,
+      "cited": true
+    },
+    {
+      "turn": 44,
+      "path": "pricing/",
+      "rank": 2,
+      "cited": true
+    },
+    {
+      "turn": 45,
+      "path": "insurance/#section-1",
+      "rank": 1,
+      "cited": true
+    },
+    {
+      "turn": 48,
+      "path": "services/#section-2",
+      "rank": 3,
+      "cited": true
+    },
+    {
+      "turn": 49,
+      "path": "pricing/#section-1",
+      "rank": 2,
+      "cited": true
+    },
+    {
+      "turn": 50,
+      "path": "services/#section-2",
+      "rank": 2,
+      "cited": true
+    }
+  ]
+}

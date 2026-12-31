@@ -21,6 +21,44 @@ async function request(path, body){
   if(!r.ok) throw Error(typeof json.detail==='string'?json.detail:'Check your input.')
   return json
 }
+function inspectTurn(card,turn){
+  const panel=add(card,'details','')
+  add(panel,'summary','Inspect retrieval')
+  const content=add(panel,'div','')
+  panel.ontoggle=async()=>{
+    if(!panel.open || content.childElementCount) return
+    content.textContent='Loading…'
+    try{
+      const t=await request('/retrieval/'+turn.id)
+      content.replaceChildren()
+      add(content,'p',[t.intent,t.index,t.state].filter(Boolean).join(' · '))
+      if(t.queries){
+        t.queries.forEach((q,i)=>add(content,'p',(i?'Context search':'Question')+' — '+q))
+        add(content,'p',(t.generator?(t.sent_ids?.length||0)+' passages sent to '+t.generator:'Offline extract')+
+          ' · '+t.cited.length+' cited. Cosine similarity measures how closely a passage matches the search. It is not a confidence score.')
+      }
+      if(t.reason||t.validation) add(content,'p',t.reason||t.validation)
+      if(t.reviewed) add(content,'p','Gemini reviewed the draft against the retrieved passages.')
+      if(t.translated_query) add(content,'p','Translated for drafting · '+t.translated_query)
+      if(t.calculations?.length) add(content,'p','Model expressions · '+t.calculations.join(' · '))
+      for(const item of t.passages||[]){
+        const row=add(content,'article','')
+        const used=t.cited.includes(item.id)
+        if(used) row.style.background='#e6f6eb'
+        add(row,'strong','#'+(item.id+1)+' · '+item.score.toFixed(4)+' cosine · '+
+          (item.query?'Context':'Question')+(used?' · Cited':''))
+        const bar=add(row,'meter','')
+        bar.min=-1
+        bar.max=1
+        bar.value=item.score
+        bar.setAttribute('aria-label','Cosine similarity')
+        bar.style.cssText='display:block;width:100%;height:16px;margin:6px 0'
+        add(row,'p',item.body)
+        link(row,item.title,item.url)
+      }
+    }catch(err){content.textContent=err.message}
+  }
+}
 function render(filter){
   $('#tabs').replaceChildren()
   for(const [key,title] of Object.entries({pages:'Pages',chats:'Chats',leads:'Leads'})){
@@ -46,6 +84,7 @@ function render(filter){
         add(card,'p',date(turn.created)+' · Visitor\n'+turn.question)
         add(card,'div',turn.reply)
         for(const url of turn.sources || (turn.source?[turn.source]:[])) link(card,'Source · '+new URL(url).pathname+new URL(url).hash+' ',url)
+        if(turn.has_trace) inspectTurn(card,turn)
       }
     } else {
       add(card,'strong',item.name+' · '+item.phone)

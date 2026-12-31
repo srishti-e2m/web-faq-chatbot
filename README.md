@@ -34,7 +34,7 @@ Replace both origins with your deployed services. For a separate host, add its e
 <script defer src="https://clinic.example/widget.js" data-api="https://api.example"></script>
 ```
 
-The widget uses Shadow DOM for style isolation. The demo homepage opens it on wide screens. Each new page load starts a new chat. Citations open in another tab.
+The widget uses Shadow DOM for style isolation. The launcher opens it on demand. Each new page load starts a new chat. Citations open in another tab.
 
 ## Test
 
@@ -47,3 +47,9 @@ node tests/browser.mjs
 ```
 
 See [demo and sample inputs](DEMO.md), [design and limitations](DECISIONS.md) and [GitHub, Railway and Vercel commands](DEPLOY.md). No live deployment yet.
+
+## Retrieval and evaluation
+
+From the staff dashboard, open Chats and expand **Inspect retrieval** under a new answer. See [RAG.md](RAG.md) for the implementation, model inputs, live tests, scoring and limitations. The [previous report](PEARL-EVALUATION.md) describes the retired hybrid approach only. The current live results are under [evals/rag-live](evals/rag-live).
+
+The API sends the question, recent conversation questions and retrieved website excerpts to Gemini. The admin-only retrieval record persists in PostgreSQL. Use fictional visitor data.

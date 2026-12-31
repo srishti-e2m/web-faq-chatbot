@@ -1,0 +1,61 @@
+[
+  {
+    "id": "credit",
+    "question": "I paid ₹300 in advance. Both my first consultation and routine cleaning were completed this Tuesday. What is my total and what is still due?",
+    "answer": "Your total for the first consultation and routine cleaning is ₹2,000. Because you had both services on the same day, your ₹1,000 consultation fee is credited in full against the cleaning. After applying this credit and your ₹1,200 advance payment, the remaining balance due is ₹1,200.",
+    "sources": [
+      "http://localhost:8080/pricing/",
+      "http://localhost:8080/payment/#section-1",
+      "http://localhost:8080/pricing/#section-2"
+    ],
+    "callback": false,
+    "status": 200,
+    "ms": 1677
+  },
+  {
+    "id": "floor",
+    "question": "Two fillings on different teeth at the advertised starting price, plus three IOPA images. What is the minimum before any other fees? Is that price guaranteed?",
+    "answer": "The minimum cost for two fillings at the starting price and three IOPA images is ₹3,450. We do not guarantee this price, as filling estimates vary based on the number of surfaces involved and are confirmed before treatment.",
+    "sources": [
+      "http://localhost:8080/pricing/#section-3",
+      "http://localhost:8080/pricing/"
+    ],
+    "callback": false,
+    "status": 200,
+    "ms": 1340
+  },
+  {
+    "id": "window",
+    "question": "I had a filling 10 days ago. Is my first review of that filling included? Is a completely different complaint also included?",
+    "answer": "Yes, your review of the same filling is included because it is within the 14-day window. However, a completely different complaint is not included and will be billed as a separate consultation.",
+    "sources": [
+      "http://localhost:8080/pricing/#section-4"
+    ],
+    "callback": false,
+    "status": 200,
+    "ms": 1291
+  },
+  {
+    "id": "boundary",
+    "question": "I emailed exactly 24 hours before my combined appointment. Can I transfer my advance twice or get it back in cash?",
+    "answer": "You may transfer your advance only once by providing at least 24 hours' notice via email. Additional transfers are not permitted. Regarding cash refunds, these are only available if the clinic cancels your appointment; otherwise, the advance is not refundable.",
+    "sources": [
+      "http://localhost:8080/booking/#section-3",
+      "http://localhost:8080/payment/#section-2"
+    ],
+    "callback": false,
+    "status": 200,
+    "ms": 1777
+  },
+  {
+    "id": "cancel",
+    "question": "The clinic cancelled my combined slot. I paid ₹300 by card. When and how can I get it back?",
+    "answer": "If the clinic cancels your slot, you may choose a replacement date or request a full refund of your advance. Refunds are processed to your original payment method within five to seven working days.",
+    "sources": [
+      "http://localhost:8080/payment/#section-2"
+    ],
+    "callback": false,
+    "status": 200,
+    "ms": 1275
+  }
+]

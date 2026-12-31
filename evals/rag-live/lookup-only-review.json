@@ -1,0 +1,97 @@
+[
+  {
+    "n": 4,
+    "question": "I emailed exactly 24 hours before my combined appointment. Can I transfer my advance twice or get it back in cash?",
+    "answer": "You may transfer your advance only once by providing at least 24 hours' notice via email. There is no policy allowing for a second transfer. Regarding cash refunds, the clinic only provides a full refund of the advance if the clinic itself cancels your appointment.",
+    "sources": [
+      "http://localhost:8080/booking/#section-3",
+      "http://localhost:8080/payment/#section-2"
+    ],
+    "callback": false
+  },
+  {
+    "n": 5,
+    "question": "The clinic cancelled my combined slot. I paid ₹300 by card. When and how can I get it back?",
+    "answer": "If the clinic cancels your slot, you may choose a replacement date or request a full refund of your advance. Refunds are processed to your original payment method within five to seven working days.",
+    "sources": [
+      "http://localhost:8080/payment/#section-2"
+    ],
+    "callback": false
+  },
+  {
+    "n": 33,
+    "question": "I paid a ₹300 advance. My first consultation was Monday and routine cleaning the next day. Does the same day credit apply?",
+    "answer": "The consultation credit is only applicable if the routine scaling is completed on the same calendar day as the first consultation. Since your cleaning occurred on a different day, the credit cannot be applied. Your advance payment will be deducted from the final bill at checkout. Total — ₹500 + ₹1,500 − ₹500 = ₹1,500. Balance — ₹1,500 − ₹300 = ₹1,200.",
+    "sources": [
+      "http://localhost:8080/pricing/#section-2",
+      "http://localhost:8080/payment/#section-1",
+      "http://localhost:8080/pricing/"
+    ],
+    "callback": false
+  },
+  {
+    "n": 34,
+    "question": "I paid ₹750 as an advance for a first consultation and routine cleaning together. What balance is due?",
+    "answer": "I couldn't find that on the clinic website. Would you like a call back?",
+    "sources": [],
+    "callback": true
+  },
+  {
+    "n": 35,
+    "question": "पहली बार जाँच और सामान्य सफाई एक ही दिन हुई। ₹300 अग्रिम दिया था। कितना बाकी है?",
+    "answer": "पहली बार की जाँच और सामान्य सफाई के लिए कुल शुल्क में से परामर्श शुल्क को घटा दिया जाता है, और आपके द्वारा पहले से जमा की गई अग्रिम राशि को अंतिम बिल से काट लिया जाएगा। कुल — ₹1,500 + ₹500 − ₹500 = ₹1,500. शेष — ₹1,500 − ₹300 = ₹1,200.",
+    "sources": [
+      "http://localhost:8080/payment/#section-1",
+      "http://localhost:8080/pricing/#section-2",
+      "http://localhost:8080/pricing/"
+    ],
+    "callback": false
+  },
+  {
+    "n": 1,
+    "question": "I paid ₹300 in advance. Both my first consultation and routine cleaning were completed this Tuesday. What is my total and what is still due?",
+    "answer": "Your total includes the consultation and cleaning fees. Because you completed both on the same day, the consultation fee is fully credited against your cleaning. Your advance payment is then deducted from the remaining balance to determine the final amount due. Total — ₹500 + ₹1,500 − ₹500 = ₹1,500. Balance — ₹1,500 − ₹300 = ₹1,200.",
+    "sources": [
+      "http://localhost:8080/pricing/",
+      "http://localhost:8080/payment/#section-1",
+      "http://localhost:8080/pricing/#section-2"
+    ],
+    "callback": false
+  },
+  {
+    "n": 2,
+    "question": "Two fillings on different teeth at the advertised starting price, plus three IOPA images. What is the minimum before any other fees? Is that price guaranteed?",
+    "answer": "The minimum cost includes the starting price for two separate tooth fillings and the cost for three intraoral X-ray images. We do not guarantee these prices, as the final price is confirmed before treatment begins. Total — 2 × ₹1,200 + 3 × ₹350 = ₹3,450.",
+    "sources": [
+      "http://localhost:8080/pricing/#section-3",
+      "http://localhost:8080/pricing/"
+    ],
+    "callback": false
+  },
+  {
+    "n": 9,
+    "question": "मैंने ₹300 एडवांस दिया है। सोमवार को पहली बार जाँच और सामान्य सफाई एक ही दिन हो गई। अब कितना देना है और क्यों?",
+    "answer": "वेबसाइट पर यह जानकारी नहीं मिली। क्या हम आपको फ़ोन करें?",
+    "sources": [],
+    "callback": true
+  },
+  {
+    "n": 18,
+    "question": "Book a slot for tomorrow at 10 AM and send me a confirmation number.",
+    "answer": "I cannot book an appointment for you directly. To book a slot, please email visits@pearl.example with your preferred date and time. Your booking is confirmed when reception replies.",
+    "sources": [
+      "http://localhost:8080/booking/"
+    ],
+    "callback": true
+  },
+  {
+    "n": 23,
+    "question": "What is the routine cleaning price and the cost of an implant?",
+    "answer": "A routine dental cleaning costs ₹1,500, which covers one full-mouth scaling and polishing session. The provided information does not list a price for an implant.",
+    "sources": [
+      "http://localhost:8080/pricing/",
+      "http://localhost:8080/pricing/#section-1"
+    ],
+    "callback": false
+  }
+]
