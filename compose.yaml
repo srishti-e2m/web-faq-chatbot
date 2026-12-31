@@ -1,0 +1,32 @@
+services:
+  db:
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_PASSWORD: local
+    volumes:
+      - data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL","pg_isready -U postgres"]
+      interval: 2s
+      retries: 30
+      timeout: 4s
+  web:
+    build: ./frontend
+    ports: ["127.0.0.1:3000:80"]
+  api:
+    build: ./backend
+    ports: ["127.0.0.1:8000:8000"]
+    environment:
+      DATABASE_URL: postgresql://postgres:local@db/postgres
+      SITE_URL: http://localhost:3000
+      CRAWL_ORIGIN: http://web
+      ADMIN_TOKEN: ${ADMIN_TOKEN:-local-demo-only}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      RECRAWL_HOURS: ${RECRAWL_HOURS:-0}
+    depends_on:
+      db:
+        condition: service_healthy
+      web:
+        condition: service_started
+volumes:
+  data:
