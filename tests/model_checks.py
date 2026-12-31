@@ -35,6 +35,17 @@ class ModelChecks(unittest.TestCase):
             self.assertIn(rows[0]["body"],answer)
             self.assertEqual(urls,["/pickup/"])
 
+    def test_invalid_total_retains_policy_without_numbers(self):
+        draft=dict(supported=True,mode="calculation",answer="Invoice",evidence=[0],
+                   items=[dict(kind="charge",amount=999,source=0,quantity=1)])
+        checked=dict(answer="Invoice",evidence=[0],use_items=True,unresolved=False)
+        with patch("gemini.generate",side_effect=[draft,checked,draft,checked,{"text":"Cleaning is listed separately."}]):
+            answer,urls,callback=gemini.explain("What is due?",self.rows)
+            self.assertTrue(callback)
+            self.assertNotIn("999",answer)
+            self.assertIn("Cleaning",answer)
+            self.assertEqual(urls,["/pricing/"])
+
     def test_unsupported_money_and_ids(self):
         for value in [response("Pay ₹1,000"), response("Pay INR 2000"), response("Fee", [-1]),
                       response("Fee", [1]), response("Fee", [True]), response("Fee", [])]:

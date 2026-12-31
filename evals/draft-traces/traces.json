@@ -1,0 +1,568 @@
+[
+  {
+    "id": "credit",
+    "question": "I paid ₹300 in advance. Both my first consultation and routine cleaning were completed this Tuesday. What is my total and what is still due?",
+    "cited": [
+      0,
+      1,
+      2
+    ],
+    "index": "gemini-embedding-2:512:passages-v3",
+    "state": "answered",
+    "top_k": 10,
+    "metric": "cosine",
+    "queries": [
+      "I paid ₹300 in advance. Both my first consultation and routine cleaning were completed this Tuesday. What is my total and what is still due?"
+    ],
+    "passages": [
+      {
+        "id": 0,
+        "url": "http://localhost:8080/pricing/",
+        "body": "A dental cleaning costs ₹1,500. A first consultation costs ₹500. A tooth filling starts at ₹1,200.",
+        "query": 0,
+        "score": 0.766896,
+        "title": "Treatment prices"
+      },
+      {
+        "id": 1,
+        "url": "http://localhost:8080/payment/#section-1",
+        "body": "Advance reconciliation. The ₹300 combined appointment advance is deducted from the final bill at checkout. It is a part payment, not a separate fee. Any consultation credit is applied before deducting the advance.",
+        "query": 0,
+        "score": 0.760197,
+        "title": "Payment options"
+      },
+      {
+        "id": 2,
+        "url": "http://localhost:8080/pricing/#section-2",
+        "body": "Consultation adjustment. For first visits coded NP-01, the ₹500 consultation fee is credited in full against routine scaling completed on the same calendar day. The credit cannot be carried to another appointment.",
+        "query": 0,
+        "score": 0.740155,
+        "title": "Treatment prices"
+      },
+      {
+        "id": 3,
+        "url": "http://localhost:8080/booking/#section-2",
+        "body": "Reservation policy. A confirmed combined slot requires a ₹300 advance. A standard assessment requires no advance. A tentative slot is released after 24 hours without payment.",
+        "query": 0,
+        "score": 0.716539,
+        "title": "Book an appointment"
+      },
+      {
+        "id": 4,
+        "url": "http://localhost:8080/payment/",
+        "body": "We accept UPI, cash, debit cards and credit cards. Payment is due at the end of your appointment.",
+        "query": 0,
+        "score": 0.696158,
+        "title": "Payment options"
+      },
+      {
+        "id": 5,
+        "url": "http://localhost:8080/pricing/",
+        "body": "Teeth whitening starts at ₹6,000. We confirm the final price before treatment.",
+        "query": 0,
+        "score": 0.689394,
+        "title": "Treatment prices"
+      },
+      {
+        "id": 6,
+        "url": "http://localhost:8080/#section-2",
+        "body": "Planning your visit. For a first appointment, check the registration requirements and the fee schedule. Continuing patients can use their Pearl file number when writing to reception.",
+        "query": 0,
+        "score": 0.682639,
+        "title": "Healthy teeth. Happy you."
+      },
+      {
+        "id": 7,
+        "url": "http://localhost:8080/pricing/#section-1",
+        "body": "Fee schedule · effective April 2026. Published fees are per patient. The cleaning fee covers one full-mouth routine scaling session and polishing. Periodontal debridement is quoted separately after assessment.",
+        "query": 0,
+        "score": 0.681133,
+        "title": "Treatment prices"
+      },
+      {
+        "id": 8,
+        "url": "http://localhost:8080/insurance/",
+        "body": "We accept reimbursement claims for dental insurance. Pay at the clinic and request an itemised invoice for your insurer. Cashless billing is unavailable.",
+        "query": 0,
+        "score": 0.671333,
+        "title": "Using insurance"
+      },
+      {
+        "id": 9,
+        "url": "http://localhost:8080/booking/#section-1",
+        "body": "Appointment types. A first visit defaults to an assessment only. To request cleaning on the same day, ask for a combined 60-minute slot when booking. Reception must confirm both services in writing. Saturday roster restrictions apply.",
+        "query": 0,
+        "score": 0.671242,
+        "title": "Book an appointment"
+      }
+    ],
+    "sent_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "generator": "gemini-3.1-flash-lite",
+    "dimensions": 512,
+    "calculations": [
+      "500 + 1500",
+      "500 + 500",
+      "2000 - 500",
+      "1500 - 300"
+    ]
+  },
+  {
+    "id": "floor",
+    "question": "Two fillings on different teeth at the advertised starting price, plus three IOPA images. What is the minimum before any other fees? Is that price guaranteed?",
+    "cited": [
+      0,
+      2
+    ],
+    "index": "gemini-embedding-2:512:passages-v3",
+    "state": "answered",
+    "top_k": 10,
+    "metric": "cosine",
+    "queries": [
+      "Two fillings on different teeth at the advertised starting price, plus three IOPA images. What is the minimum before any other fees? Is that price guaranteed?"
+    ],
+    "passages": [
+      {
+        "id": 0,
+        "url": "http://localhost:8080/pricing/#section-3",
+        "body": "Restorative estimates. A filling estimate applies per tooth and varies by the number of surfaces involved. The starting fee excludes diagnostic imaging. An intraoral X-ray (IOPA) costs ₹350 per image.",
+        "query": 0,
+        "score": 0.805861,
+        "title": "Treatment prices"
+      },
+      {
+        "id": 1,
+        "url": "http://localhost:8080/pricing/#section-4",
+        "body": "Review window. One review of the same filling within 14 calendar days is included. A new complaint or a review after that period is billed as a separate consultation.",
+        "query": 0,
+        "score": 0.72695,
+        "title": "Treatment prices"
+      },
+      {
+        "id": 2,
+        "url": "http://localhost:8080/pricing/",
+        "body": "A dental cleaning costs ₹1,500. A first consultation costs ₹500. A tooth filling starts at ₹1,200.",
+        "query": 0,
+        "score": 0.718775,
+        "title": "Treatment prices"
+      },
+      {
+        "id": 3,
+        "url": "http://localhost:8080/services/#section-4",
+        "body": "Restorative dentistry. Direct composite restorations are listed as tooth fillings on estimates. The dentist records each tooth and surface separately.",
+        "query": 0,
+        "score": 0.703325,
+        "title": "Services · Pearl Dental"
+      },
+      {
+        "id": 4,
+        "url": "http://localhost:8080/pricing/",
+        "body": "Teeth whitening starts at ₹6,000. We confirm the final price before treatment.",
+        "query": 0,
+        "score": 0.693873,
+        "title": "Treatment prices"
+      },
+      {
+        "id": 5,
+        "url": "http://localhost:8080/pricing/#section-1",
+        "body": "Fee schedule · effective April 2026. Published fees are per patient. The cleaning fee covers one full-mouth routine scaling session and polishing. Periodontal debridement is quoted separately after assessment.",
+        "query": 0,
+        "score": 0.683957,
+        "title": "Treatment prices"
+      },
+      {
+        "id": 6,
+        "url": "http://localhost:8080/#section-2",
+        "body": "Planning your visit. For a first appointment, check the registration requirements and the fee schedule. Continuing patients can use their Pearl file number when writing to reception.",
+        "query": 0,
+        "score": 0.681417,
+        "title": "Healthy teeth. Happy you."
+      },
+      {
+        "id": 7,
+        "url": "http://localhost:8080/visit/#section-2",
+        "body": "Prior imaging. If another clinic took X-rays, bring the original digital files on your phone or a share link. Screenshots and photographs of films cannot be imported into the patient file. The dentist decides whether existing imaging is adequate.",
+        "query": 0,
+        "score": 0.6741,
+        "title": "Your first visit"
+      },
+      {
+        "id": 8,
+        "url": "http://localhost:8080/pricing/#section-5",
+        "body": "Written estimates. A written treatment estimate is valid for 30 days from issue. The desk must reissue older estimates before accepting a deposit.",
+        "query": 0,
+        "score": 0.66823,
+        "title": "Treatment prices"
+      },
+      {
+        "id": 9,
+        "url": "http://localhost:8080/pricing/#section-2",
+        "body": "Consultation adjustment. For first visits coded NP-01, the ₹500 consultation fee is credited in full against routine scaling completed on the same calendar day. The credit cannot be carried to another appointment.",
+        "query": 0,
+        "score": 0.66272,
+        "title": "Treatment prices"
+      }
+    ],
+    "sent_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "generator": "gemini-3.1-flash-lite",
+    "dimensions": 512,
+    "calculations": [
+      "1200 + 1200 + 350 + 350 + 350"
+    ]
+  },
+  {
+    "id": "window",
+    "question": "I had a filling 10 days ago. Is my first review of that filling included? Is a completely different complaint also included?",
+    "cited": [
+      0
+    ],
+    "index": "gemini-embedding-2:512:passages-v3",
+    "state": "answered",
+    "top_k": 10,
+    "metric": "cosine",
+    "queries": [
+      "I had a filling 10 days ago. Is my first review of that filling included? Is a completely different complaint also included?"
+    ],
+    "passages": [
+      {
+        "id": 0,
+        "url": "http://localhost:8080/pricing/#section-4",
+        "body": "Review window. One review of the same filling within 14 calendar days is included. A new complaint or a review after that period is billed as a separate consultation.",
+        "query": 0,
+        "score": 0.739491,
+        "title": "Treatment prices"
+      },
+      {
+        "id": 1,
+        "url": "http://localhost:8080/services/#section-4",
+        "body": "Restorative dentistry. Direct composite restorations are listed as tooth fillings on estimates. The dentist records each tooth and surface separately.",
+        "query": 0,
+        "score": 0.650866,
+        "title": "Services · Pearl Dental"
+      },
+      {
+        "id": 2,
+        "url": "http://localhost:8080/booking/#section-1",
+        "body": "Appointment types. A first visit defaults to an assessment only. To request cleaning on the same day, ask for a combined 60-minute slot when booking. Reception must confirm both services in writing. Saturday roster restrictions apply.",
+        "query": 0,
+        "score": 0.650359,
+        "title": "Book an appointment"
+      },
+      {
+        "id": 3,
+        "url": "http://localhost:8080/pricing/#section-3",
+        "body": "Restorative estimates. A filling estimate applies per tooth and varies by the number of surfaces involved. The starting fee excludes diagnostic imaging. An intraoral X-ray (IOPA) costs ₹350 per image.",
+        "query": 0,
+        "score": 0.637861,
+        "title": "Treatment prices"
+      },
+      {
+        "id": 4,
+        "url": "http://localhost:8080/pricing/#section-2",
+        "body": "Consultation adjustment. For first visits coded NP-01, the ₹500 consultation fee is credited in full against routine scaling completed on the same calendar day. The credit cannot be carried to another appointment.",
+        "query": 0,
+        "score": 0.637173,
+        "title": "Treatment prices"
+      },
+      {
+        "id": 5,
+        "url": "http://localhost:8080/hours/#section-1",
+        "body": "Reception and chair time. The posted hours cover reception. The last new-patient slot starts 60 minutes before closing, including Saturdays. Existing patients can collect records until closing.",
+        "query": 0,
+        "score": 0.633769,
+        "title": "Opening hours"
+      },
+      {
+        "id": 6,
+        "url": "http://localhost:8080/#section-2",
+        "body": "Planning your visit. For a first appointment, check the registration requirements and the fee schedule. Continuing patients can use their Pearl file number when writing to reception.",
+        "query": 0,
+        "score": 0.628932,
+        "title": "Healthy teeth. Happy you."
+      },
+      {
+        "id": 7,
+        "url": "http://localhost:8080/visit/",
+        "body": "Bring photo ID, recent dental records and your insurance card to your first visit. Arrive 15 minutes early for registration.",
+        "query": 0,
+        "score": 0.624391,
+        "title": "Your first visit"
+      },
+      {
+        "id": 8,
+        "url": "http://localhost:8080/visit/#section-2",
+        "body": "Prior imaging. If another clinic took X-rays, bring the original digital files on your phone or a share link. Screenshots and photographs of films cannot be imported into the patient file. The dentist decides whether existing imaging is adequate.",
+        "query": 0,
+        "score": 0.617673,
+        "title": "Your first visit"
+      },
+      {
+        "id": 9,
+        "url": "http://localhost:8080/pricing/",
+        "body": "A dental cleaning costs ₹1,500. A first consultation costs ₹500. A tooth filling starts at ₹1,200.",
+        "query": 0,
+        "score": 0.608465,
+        "title": "Treatment prices"
+      }
+    ],
+    "sent_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "generator": "gemini-3.1-flash-lite",
+    "dimensions": 512,
+    "calculations": []
+  },
+  {
+    "id": "boundary",
+    "question": "I emailed exactly 24 hours before my combined appointment. Can I transfer my advance twice or get it back in cash?",
+    "cited": [
+      0,
+      1
+    ],
+    "index": "gemini-embedding-2:512:passages-v3",
+    "state": "answered",
+    "top_k": 10,
+    "metric": "cosine",
+    "queries": [
+      "I emailed exactly 24 hours before my combined appointment. Can I transfer my advance twice or get it back in cash?"
+    ],
+    "passages": [
+      {
+        "id": 0,
+        "url": "http://localhost:8080/booking/#section-3",
+        "body": "Changes and cancellations. Give at least 24 hours’ notice by email to transfer the advance once to a new appointment. Less than 24 hours’ notice or a missed appointment forfeits the advance.",
+        "query": 0,
+        "score": 0.812201,
+        "title": "Book an appointment"
+      },
+      {
+        "id": 1,
+        "url": "http://localhost:8080/payment/#section-2",
+        "body": "Refund processing. If the clinic cancels your slot, choose a replacement date or a full refund of the advance. Refunds go to the original payment method within five to seven working days.",
+        "query": 0,
+        "score": 0.722118,
+        "title": "Payment options"
+      },
+      {
+        "id": 2,
+        "url": "http://localhost:8080/payment/#section-1",
+        "body": "Advance reconciliation. The ₹300 combined appointment advance is deducted from the final bill at checkout. It is a part payment, not a separate fee. Any consultation credit is applied before deducting the advance.",
+        "query": 0,
+        "score": 0.718759,
+        "title": "Payment options"
+      },
+      {
+        "id": 3,
+        "url": "http://localhost:8080/booking/#section-2",
+        "body": "Reservation policy. A confirmed combined slot requires a ₹300 advance. A standard assessment requires no advance. A tentative slot is released after 24 hours without payment.",
+        "query": 0,
+        "score": 0.710832,
+        "title": "Book an appointment"
+      },
+      {
+        "id": 4,
+        "url": "http://localhost:8080/booking/",
+        "body": "To book, reschedule or cancel an appointment, email visits@pearl.example with your preferred date and time. Your booking is confirmed when reception replies.",
+        "query": 0,
+        "score": 0.699963,
+        "title": "Book an appointment"
+      },
+      {
+        "id": 5,
+        "url": "http://localhost:8080/booking/#section-1",
+        "body": "Appointment types. A first visit defaults to an assessment only. To request cleaning on the same day, ask for a combined 60-minute slot when booking. Reception must confirm both services in writing. Saturday roster restrictions apply.",
+        "query": 0,
+        "score": 0.68855,
+        "title": "Book an appointment"
+      },
+      {
+        "id": 6,
+        "url": "http://localhost:8080/booking/#section-4",
+        "body": "Running late. If you arrive more than 15 minutes after the scheduled start, reception may shorten or rebook the visit. Email the desk as soon as you know you will be late.",
+        "query": 0,
+        "score": 0.659216,
+        "title": "Book an appointment"
+      },
+      {
+        "id": 7,
+        "url": "http://localhost:8080/payment/",
+        "body": "We accept UPI, cash, debit cards and credit cards. Payment is due at the end of your appointment.",
+        "query": 0,
+        "score": 0.658235,
+        "title": "Payment options"
+      },
+      {
+        "id": 8,
+        "url": "http://localhost:8080/payment/#section-4",
+        "body": "Receipts and duplicates. A digital receipt is sent to the registered email address after checkout. For a duplicate, email reception with your file number and the date of payment. There is no reissue fee.",
+        "query": 0,
+        "score": 0.652494,
+        "title": "Payment options"
+      },
+      {
+        "id": 9,
+        "url": "http://localhost:8080/pricing/#section-4",
+        "body": "Review window. One review of the same filling within 14 calendar days is included. A new complaint or a review after that period is billed as a separate consultation.",
+        "query": 0,
+        "score": 0.643837,
+        "title": "Treatment prices"
+      }
+    ],
+    "sent_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "generator": "gemini-3.1-flash-lite",
+    "dimensions": 512,
+    "calculations": []
+  },
+  {
+    "id": "cancel",
+    "question": "The clinic cancelled my combined slot. I paid ₹300 by card. When and how can I get it back?",
+    "cited": [
+      0
+    ],
+    "index": "gemini-embedding-2:512:passages-v3",
+    "state": "answered",
+    "top_k": 10,
+    "metric": "cosine",
+    "queries": [
+      "The clinic cancelled my combined slot. I paid ₹300 by card. When and how can I get it back?"
+    ],
+    "passages": [
+      {
+        "id": 0,
+        "url": "http://localhost:8080/payment/#section-2",
+        "body": "Refund processing. If the clinic cancels your slot, choose a replacement date or a full refund of the advance. Refunds go to the original payment method within five to seven working days.",
+        "query": 0,
+        "score": 0.819403,
+        "title": "Payment options"
+      },
+      {
+        "id": 1,
+        "url": "http://localhost:8080/booking/#section-2",
+        "body": "Reservation policy. A confirmed combined slot requires a ₹300 advance. A standard assessment requires no advance. A tentative slot is released after 24 hours without payment.",
+        "query": 0,
+        "score": 0.760614,
+        "title": "Book an appointment"
+      },
+      {
+        "id": 2,
+        "url": "http://localhost:8080/payment/#section-1",
+        "body": "Advance reconciliation. The ₹300 combined appointment advance is deducted from the final bill at checkout. It is a part payment, not a separate fee. Any consultation credit is applied before deducting the advance.",
+        "query": 0,
+        "score": 0.759163,
+        "title": "Payment options"
+      },
+      {
+        "id": 3,
+        "url": "http://localhost:8080/payment/",
+        "body": "We accept UPI, cash, debit cards and credit cards. Payment is due at the end of your appointment.",
+        "query": 0,
+        "score": 0.696237,
+        "title": "Payment options"
+      },
+      {
+        "id": 4,
+        "url": "http://localhost:8080/insurance/",
+        "body": "We accept reimbursement claims for dental insurance. Pay at the clinic and request an itemised invoice for your insurer. Cashless billing is unavailable.",
+        "query": 0,
+        "score": 0.669384,
+        "title": "Using insurance"
+      },
+      {
+        "id": 5,
+        "url": "http://localhost:8080/pricing/#section-2",
+        "body": "Consultation adjustment. For first visits coded NP-01, the ₹500 consultation fee is credited in full against routine scaling completed on the same calendar day. The credit cannot be carried to another appointment.",
+        "query": 0,
+        "score": 0.668683,
+        "title": "Treatment prices"
+      },
+      {
+        "id": 6,
+        "url": "http://localhost:8080/payment/#section-3",
+        "body": "Split settlement. You can split a bill between UPI and one card. Reception issues a single patient invoice showing both payment references. We do not provide in-house instalment plans.",
+        "query": 0,
+        "score": 0.6639,
+        "title": "Payment options"
+      },
+      {
+        "id": 7,
+        "url": "http://localhost:8080/pricing/#section-4",
+        "body": "Review window. One review of the same filling within 14 calendar days is included. A new complaint or a review after that period is billed as a separate consultation.",
+        "query": 0,
+        "score": 0.651683,
+        "title": "Treatment prices"
+      },
+      {
+        "id": 8,
+        "url": "http://localhost:8080/booking/#section-4",
+        "body": "Running late. If you arrive more than 15 minutes after the scheduled start, reception may shorten or rebook the visit. Email the desk as soon as you know you will be late.",
+        "query": 0,
+        "score": 0.650061,
+        "title": "Book an appointment"
+      },
+      {
+        "id": 9,
+        "url": "http://localhost:8080/insurance/#section-2",
+        "body": "Claim documentation. Request a signed treatment summary and an itemised paid invoice at checkout. Reception emails them within two working days to the registered address. A payment receipt alone does not include procedure codes.",
+        "query": 0,
+        "score": 0.646678,
+        "title": "Using insurance"
+      }
+    ],
+    "sent_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "generator": "gemini-3.1-flash-lite",
+    "dimensions": 512,
+    "calculations": []
+  }
+]

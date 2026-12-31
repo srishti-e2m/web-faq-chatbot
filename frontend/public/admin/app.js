@@ -39,6 +39,7 @@ function inspectTurn(card,turn){
       }
       if(t.reason||t.validation) add(content,'p',t.reason||t.validation)
       if(t.reviewed) add(content,'p','Gemini reviewed the draft against the retrieved passages.')
+      if(t.translated_query) add(content,'p','Translated for drafting · '+t.translated_query)
       if(t.calculations?.length) add(content,'p','Model expressions · '+t.calculations.join(' · '))
       for(const item of t.passages||[]){
         const row=add(content,'article','')

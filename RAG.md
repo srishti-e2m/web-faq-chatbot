@@ -54,3 +54,5 @@ Set-Location ../..
 The evaluation-only source labels check whether required URLs or anchored sections were retrieved. A page without an anchor can have multiple paragraphs at that URL. A hit is not proof that every relevant sentence was retrieved. The answer checks look for expected facts, languages and callbacks. They can flag valid paraphrases or miss unsupported claims. Inspect the transcript for semantic accuracy. These are development questions, not a blind test.
 
 References: [Google embedding input formats](https://ai.google.dev/gemini-api/docs/embeddings) and [pgvector cosine distance](https://github.com/pgvector/pgvector#querying).
+
+For Hindi, vector search uses the original question. After retrieval the drafting step requests an English rendering of the question and checks its numbers. The answer is requested in Hindi. This costs an additional provider call. An invalid monetary draft can trigger a retry and then a qualitative policy response with a callback. [Read the evaluation and limitations](evals/rag-live/REVIEW.md).

@@ -1,0 +1,55 @@
+[
+  {
+    "id": "hindi",
+    "question": "मैंने ₹300 एडवांस दिया है। सोमवार को पहली बार जाँच और सामान्य सफाई एक ही दिन हो गई। अब कितना देना है और क्यों?",
+    "status": 200,
+    "answer": "वेबसाइट पर यह जानकारी नहीं मिली। क्या हम आपको फ़ोन करें?",
+    "sources": [],
+    "callback": true,
+    "ms": 2702
+  },
+  {
+    "id": "credit",
+    "question": "I paid ₹300 in advance. Both my first consultation and routine cleaning were completed this Tuesday. What is my total and what is still due?",
+    "status": 200,
+    "answer": "I couldn't find that on the clinic website. Would you like a call back?",
+    "sources": [],
+    "callback": true,
+    "ms": 2131
+  },
+  {
+    "id": "hindi",
+    "question": "मैंने ₹300 एडवांस दिया है। सोमवार को पहली बार जाँच और सामान्य सफाई एक ही दिन हो गई। अब कितना देना है और क्यों?",
+    "status": 200,
+    "answer": "आपकी पहली जाँच (₹500) और सामान्य सफाई (₹1500) का कुल शुल्क ₹2000 है। पहली बार की जाँच का शुल्क सफाई के साथ समायोजित हो जाता है, इसलिए ₹500 का क्रेडिट मिलता है। आपके द्वारा दिए गए ₹300 एडवांस को भी अंतिम बिल से घटाया जाएगा। अतः आपको अब ₹1,200 का भुगतान करना होगा।",
+    "sources": [
+      "http://localhost:8080/payment/#section-1",
+      "http://localhost:8080/pricing/#section-2",
+      "http://localhost:8080/pricing/"
+    ],
+    "callback": false,
+    "ms": 1386
+  },
+  {
+    "id": "credit",
+    "question": "I paid ₹300 in advance. Both my first consultation and routine cleaning were completed this Tuesday. What is my total and what is still due?",
+    "status": 200,
+    "answer": "I couldn't find that on the clinic website. Would you like a call back?",
+    "sources": [],
+    "callback": true,
+    "ms": 1997
+  },
+  {
+    "id": "hindi",
+    "question": "मैंने ₹300 एडवांस दिया है। सोमवार को पहली बार जाँच और सामान्य सफाई एक ही दिन हो गई। अब कितना देना है और क्यों?",
+    "status": 200,
+    "answer": "आपकी पहली जाँच और सफाई के लिए कुल शुल्क ₹1,500 है। ₹500 का परामर्श शुल्क सफाई के साथ समायोजित (credit) हो गया है, इसलिए शेष राशि ₹1,000 है। इसमें से आपके द्वारा दिए गए ₹300 के एडवांस को घटाने के बाद, आपको ₹700 का भुगतान करना होगा।",
+    "sources": [
+      "http://localhost:8080/payment/#section-1",
+      "http://localhost:8080/pricing/#section-2",
+      "http://localhost:8080/pricing/"
+    ],
+    "callback": false,
+    "ms": 1173
+  }
+]

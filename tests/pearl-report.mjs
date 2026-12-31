@@ -18,7 +18,7 @@ const sections=['# Pearl Dental · Live evaluation log',
  '- '+urls.length+' citations across '+new Set(urls).size+' distinct targets. Chrome checked each distinct page or section for HTTP success and visible content.',
  '- '+all.filter(x=>x.callback).length+' callback offers. A partial answer can include both a citation and a callback.',
  '## Evidence and limitations',
- 'The checks cover the fictional clinic only. Outputs can vary. A valid link does not prove the wording is supported. Scores and interpretation are in [the review](PEARL-EVALUATION.md). The [baseline](evals/baseline/PEARL-EVALUATION.md) preserves the previous manual assessment.']
+ 'The checks cover the fictional clinic only. Outputs can vary. A valid link does not prove the wording is supported. Scores and interpretation are in [the review](REVIEW.md). The [baseline](../baseline/PEARL-EVALUATION.md) preserves the previous manual assessment.']
 all.forEach((x,i)=>{
  if(i===0)sections.push('## Original questions')
  if(i===26)sections.push('## Billing repetitions')
