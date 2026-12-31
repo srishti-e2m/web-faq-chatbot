@@ -1,0 +1,188 @@
+[
+  {
+    "url": "http://localhost:8080/pricing/",
+    "status": 200,
+    "visible": true,
+    "text": "Home\n/ Pricing\nTreatment prices\n\nA dental cleaning costs ₹1,500. A first consultation costs ₹500. A tooth filling starts at ₹1,200.\n\nTeeth whitening starts at ₹6,000. We confirm the final price before treatment.\n\nPlan a visit\nAsk Pearl\nToday · 9 am – 7 pm\nRegular schedule · Excludes holidays\n↗"
+  },
+  {
+    "url": "http://localhost:8080/pricing/#section-2",
+    "status": 200,
+    "visible": true,
+    "text": "Consultation adjustment\n\nFor first visits coded NP-01, the ₹500 consultation fee is credited in full against routine scaling completed on the same calendar day. The credit cannot be carried to another appointment.\n\nFirst visit\nBook a visit"
+  },
+  {
+    "url": "http://localhost:8080/payment/#section-1",
+    "status": 200,
+    "visible": true,
+    "text": "Advance reconciliation\n\nThe ₹300 combined appointment advance is deducted from the final bill at checkout. It is a part payment, not a separate fee. Any consultation credit is applied before deducting the advance.\n\nPricing\nBook a visit"
+  },
+  {
+    "url": "http://localhost:8080/pricing/#section-3",
+    "status": 200,
+    "visible": true,
+    "text": "Restorative estimates\n\nA filling estimate applies per tooth and varies by the number of surfaces involved. The starting fee excludes diagnostic imaging. An intraoral X-ray (IOPA) costs ₹350 per image."
+  },
+  {
+    "url": "http://localhost:8080/pricing/#section-4",
+    "status": 200,
+    "visible": true,
+    "text": "Review window\n\nOne review of the same filling within 14 calendar days is included. A new complaint or a review after that period is billed as a separate consultation."
+  },
+  {
+    "url": "http://localhost:8080/booking/#section-3",
+    "status": 200,
+    "visible": true,
+    "text": "Changes and cancellations\n\nGive at least 24 hours’ notice by email to transfer the advance once to a new appointment. Less than 24 hours’ notice or a missed appointment forfeits the advance.\n\nPayments"
+  },
+  {
+    "url": "http://localhost:8080/payment/#section-2",
+    "status": 200,
+    "visible": true,
+    "text": "Refund processing\n\nIf the clinic cancels your slot, choose a replacement date or a full refund of the advance. Refunds go to the original payment method within five to seven working days.\n\nBook a visit"
+  },
+  {
+    "url": "http://localhost:8080/hours/#section-1",
+    "status": 200,
+    "visible": true,
+    "text": "Reception and chair time\n\nThe posted hours cover reception. The last new-patient slot starts 60 minutes before closing, including Saturdays. Existing patients can collect records until closing.\n\nFirst visit"
+  },
+  {
+    "url": "http://localhost:8080/hours/",
+    "status": 200,
+    "visible": true,
+    "text": "Home\n/ Hours\nOpening hours\n\nMonday to Friday we open at 9 am and close at 7 pm. Saturday hours are 10 am to 4 pm. We are closed on Sundays and public holidays.\n\nPlan a visit\nAsk Pearl\nToday · 9 am – 7 pm\nRegular schedule · Excludes holidays\n↗"
+  },
+  {
+    "url": "http://localhost:8080/visit/#section-1",
+    "status": 200,
+    "visible": true,
+    "text": "New patient registration\n\nThe first consultation is recorded as NP-01. Bring the original photo ID matching the name on your booking. For a child, bring proof of age and the attending guardian’s photo ID.\n\nServices\nPricing"
+  },
+  {
+    "url": "http://localhost:8080/services/#section-3",
+    "status": 200,
+    "visible": true,
+    "text": "Paediatric sessions\n\nChildren aged 5–12 are seen on Wednesdays from 2 pm to 6 pm with Dr Neel Rao. A parent or legal guardian must attend the entire first appointment.\n\nFirst visit"
+  },
+  {
+    "url": "http://localhost:8080/hours/#section-2",
+    "status": 200,
+    "visible": true,
+    "text": "Saturday roster\n\nSaturday appointments are reserved for routine reviews and previously booked cleanings. New patients may attend a consultation but cannot add a cleaning on the day. The children’s clinic does not run on Saturdays.\n\nServices"
+  },
+  {
+    "url": "http://localhost:8080/#section-1",
+    "status": 200,
+    "visible": true,
+    "text": "About the practice\n\nOur two-chair practice opened in Bandra in 2016. Dr Mira Shah sees adults for restorative work. Dr Neel Rao runs the children’s clinic and sees families on Wednesday afternoons."
+  },
+  {
+    "url": "http://localhost:8080/insurance/#section-3",
+    "status": 200,
+    "visible": true,
+    "text": "Employer plans\n\nFor a company claim, provide the employer claim form and employee ID at registration. The dentist can complete the provider section. The patient submits the claim to the insurer."
+  },
+  {
+    "url": "http://localhost:8080/insurance/#section-2",
+    "status": 200,
+    "visible": true,
+    "text": "Claim documentation\n\nRequest a signed treatment summary and an itemised paid invoice at checkout. Reception emails them within two working days to the registered address. A payment receipt alone does not include procedure codes.\n\nFirst visit"
+  },
+  {
+    "url": "http://localhost:8080/insurance/#section-1",
+    "status": 200,
+    "visible": true,
+    "text": "Indemnity and pre-authorisation\n\nPearl does not settle directly with a TPA (third-party administrator). Pre-authorisation from your insurer does not waive payment at checkout. Coverage and reimbursement amounts are determined by your plan.\n\nPayments"
+  },
+  {
+    "url": "http://localhost:8080/insurance/",
+    "status": 200,
+    "visible": true,
+    "text": "Home\n/ Insurance\nUsing insurance\n\nWe accept reimbursement claims for dental insurance. Pay at the clinic and request an itemised invoice for your insurer. Cashless billing is unavailable.\n\nPlan a visit\nAsk Pearl\nToday · 9 am – 7 pm\nRegular schedule · Excludes holidays\n↗"
+  },
+  {
+    "url": "http://localhost:8080/services/#section-5",
+    "status": 200,
+    "visible": true,
+    "text": "Cosmetic consultations\n\nWhitening is arranged after a separate assessment. Archived promotional material is kept online for reference only.\n\nPricing\nOffers"
+  },
+  {
+    "url": "http://localhost:8080/services/#section-2",
+    "status": 200,
+    "visible": true,
+    "text": "Periodontal appointments\n\nDeep cleaning is listed as periodontal debridement. It is booked separately from routine scaling. An estimate is prepared per quadrant (one quarter of the mouth), with no fixed price published.\n\nPricing"
+  },
+  {
+    "url": "http://localhost:8080/#section-3",
+    "status": 200,
+    "visible": true,
+    "text": "BEHIND PEARL DENTAL\nMeet the owner.\n\nPearl Dental’s owner oversees the day-to-day running of the practice, from how reception welcomes families to how the team explains fees before a visit. Her role is non-clinical. She is not a dentist and does not see patients for treatment.\n\nMeet the dentists ↑"
+  },
+  {
+    "url": "http://localhost:8080/services/#section-4",
+    "status": 200,
+    "visible": true,
+    "text": "Restorative dentistry\n\nDirect composite restorations are listed as tooth fillings on estimates. The dentist records each tooth and surface separately.\n\nPricing"
+  },
+  {
+    "url": "http://localhost:8080/booking/",
+    "status": 200,
+    "visible": true,
+    "text": "Home\n/ Book a visit\nBook an appointment\n\nTo book, reschedule or cancel an appointment, email visits@pearl.example with your preferred date and time. Your booking is confirmed when reception replies.\n\nPlan a visit\nAsk Pearl\nToday · 9 am – 7 pm\nRegular schedule · Excludes holidays\n↗"
+  },
+  {
+    "url": "http://localhost:8080/visit/#section-2",
+    "status": 200,
+    "visible": true,
+    "text": "Prior imaging\n\nIf another clinic took X-rays, bring the original digital files on your phone or a share link. Screenshots and photographs of films cannot be imported into the patient file. The dentist decides whether existing imaging is adequate."
+  },
+  {
+    "url": "http://localhost:8080/visit/#section-3",
+    "status": 200,
+    "visible": true,
+    "text": "Copies of records\n\nEmail reception from the address on file with your patient number. Digital copies are normally ready in three working days. Another adult collecting a printout must bring signed permission and photo ID.\n\nBook a visit"
+  },
+  {
+    "url": "http://localhost:8080/payment/#section-3",
+    "status": 200,
+    "visible": true,
+    "text": "Split settlement\n\nYou can split a bill between UPI and one card. Reception issues a single patient invoice showing both payment references. We do not provide in-house instalment plans.\n\nInsurance"
+  },
+  {
+    "url": "http://localhost:8080/visit/",
+    "status": 200,
+    "visible": true,
+    "text": "Home\n/ First visit\nYour first visit\n\nBring photo ID, recent dental records and your insurance card to your first visit. Arrive 15 minutes early for registration.\n\nPlan a visit\nAsk Pearl\nToday · 9 am – 7 pm\nRegular schedule · Excludes holidays\n↗"
+  },
+  {
+    "url": "http://localhost:8080/booking/#section-1",
+    "status": 200,
+    "visible": true,
+    "text": "Appointment types\n\nA first visit defaults to an assessment only. To request cleaning on the same day, ask for a combined 60-minute slot when booking. Reception must confirm both services in writing. Saturday roster restrictions apply.\n\nHours\nPricing"
+  },
+  {
+    "url": "http://localhost:8080/booking/#section-2",
+    "status": 200,
+    "visible": true,
+    "text": "Reservation policy\n\nA confirmed combined slot requires a ₹300 advance. A standard assessment requires no advance. A tentative slot is released after 24 hours without payment.\n\nPayments"
+  },
+  {
+    "url": "http://localhost:8080/location/#section-2",
+    "status": 200,
+    "visible": true,
+    "text": "Parking conditions\n\nTwo visitor bays are shared with the pharmacy on a first-come basis. There are no reservations. Ask security to stamp the parking slip before leaving for up to 90 minutes of free parking."
+  },
+  {
+    "url": "http://localhost:8080/services/#section-1",
+    "status": 200,
+    "visible": true,
+    "text": "Preventive dentistry\n\nRoutine prophylaxis refers to the scaling and polishing listed under cleaning in the fee schedule. A standard consultation does not include this procedure.\n\nPricing"
+  },
+  {
+    "url": "http://localhost:8080/pricing/#section-1",
+    "status": 200,
+    "visible": true,
+    "text": "Fee schedule · effective April 2026\n\nPublished fees are per patient. The cleaning fee covers one full-mouth routine scaling session and polishing. Periodontal debridement is quoted separately after assessment.\n\nServices"
+  }
+]
