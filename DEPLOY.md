@@ -1,6 +1,6 @@
 # Publish from PowerShell
 
-Run from the project folder. All publishing and merging steps are manual. Use an empty GitHub repository. If needed install the CLIs first, then reopen PowerShell.
+Run from the project folder. The GitHub remote and main branch already exist. If needed install the CLIs first, then reopen PowerShell.
 
 ```powershell
 winget install --id GitHub.cli -e
@@ -12,17 +12,15 @@ npm.cmd install -g @railway/cli vercel
 ```powershell
 gh auth login
 gh auth setup-git
-gh repo create web-faq-chatbot --private --source=. --remote=origin
-git push -u origin main
-git push -u origin feat/website-faq
-gh pr create --base main --head feat/website-faq --title "Build Pearl Dental FAQ chatbot" --body "Adds the clinic demo, retrieval, staff inbox and integration tests. See DEMO.md."
+git push -u origin feat/clinic-gemini
+gh pr create --base main --head feat/clinic-gemini --title "Explain clinic policies with Gemini and section citations" --body "Adds cross-page retrieval, clinic policies, Gemini and callback tests. See DEMO.md."
 gh pr checks --watch
 ```
 
-If the repository already exists, replace the create command with `git remote add origin https://github.com/YOUR_USERNAME/web-faq-chatbot.git`. Review the PR and run these separately when ready.
+Review the PR and run these separately when ready.
 
 ```powershell
-gh pr merge feat/website-faq --merge
+gh pr merge feat/clinic-gemini --merge
 git switch main
 git pull --ff-only origin main
 ```
@@ -42,9 +40,9 @@ vercel deploy --prod --build-env "API_URL=$api" --build-env "SITE_URL=$site"
 Set-Location ..
 ```
 
-Save API_URL and SITE_URL as Production environment variables in Vercel too for future builds. Never put OPENAI_API_KEY or ADMIN_TOKEN in Vercel.
+Save API_URL and SITE_URL as Production environment variables in Vercel too for future builds. Never put GEMINI_API_KEY or ADMIN_TOKEN in Vercel.
 
-3. In Railway api Variables, set DATABASE_URL with the reference picker to the database service's private DATABASE_URL. Set SITE_URL and CRAWL_ORIGIN both to the exact Vercel origin. Set ADMIN_TOKEN to a long random private value. Add OPENAI_API_KEY for learned embeddings and answer selection. Optionally set RECRAWL_HOURS=24. Use the Railway dashboard for secrets so values stay out of shell history.
+3. In Railway api Variables, set DATABASE_URL with the reference picker to the database service's private DATABASE_URL. Set SITE_URL and CRAWL_ORIGIN both to the exact Vercel origin. Set ADMIN_TOKEN to a long random private value. Add GEMINI_API_KEY for embeddings and answers. Set GEMINI_MODEL to gemini-3.1-flash-lite. Optionally set RECRAWL_HOURS=24. Use the Railway dashboard for secrets so values stay out of shell history.
 4. From the repository root, deploy only the backend folder. Select the project and production environment when linking. Leave the Railway service root directory unset.
 
 ```powershell

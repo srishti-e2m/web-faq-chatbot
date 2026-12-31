@@ -45,7 +45,7 @@ function render(filter){
       for(const turn of item.turns){
         add(card,'p',date(turn.created)+' · Visitor\n'+turn.question)
         add(card,'div',turn.reply)
-        if(turn.source) link(card,'Source',turn.source)
+        for(const url of turn.sources || (turn.source?[turn.source]:[])) link(card,'Source · '+new URL(url).pathname+new URL(url).hash+' ',url)
       }
     } else {
       add(card,'strong',item.name+' · '+item.phone)

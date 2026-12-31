@@ -29,7 +29,7 @@ def connect():
 def refresh():
     with connect() as db:
         site = db.execute("SELECT start FROM sites").fetchone()
-        index(db, site["start"] if site else SITE + "/")
+        index(db, site["start"] if site and site["start"].startswith(SITE + "/") else SITE + "/")
 
 
 def scheduled(stop):
@@ -56,6 +56,8 @@ async def lifespan(app):
             question text,reply text,source text,created timestamptz DEFAULT now());
         CREATE TABLE IF NOT EXISTS leads(conversation uuid PRIMARY KEY REFERENCES conversations,
             name text,phone text,created timestamptz DEFAULT now());
+        ALTER TABLE chunks ADD COLUMN IF NOT EXISTS anchor text DEFAULT '';
+        ALTER TABLE messages ADD COLUMN IF NOT EXISTS sources text[];
         """)
         seed = not db.execute("SELECT 1 FROM sites WHERE model=%s", (MODEL,)).fetchone()
     if seed:
@@ -137,13 +139,14 @@ def chat(data: Chat):
         else:
             db.execute("INSERT INTO conversations(id) VALUES(%s)", (cid,))
         try:
-            reply, source = answer(db, data.question)
+            reply, sources = answer(db, data.question)
         except (ValueError, KeyError, IndexError, TypeError, httpx.HTTPError):
-            reply, source = "The answer service is unavailable. Would you like a call back?", None
-        db.execute("INSERT INTO messages(conversation,question,reply,source) VALUES(%s,%s,%s,%s)",
-                   (cid, data.question, reply, source))
+            reply, sources = "The answer service is unavailable. Would you like a call back?", []
+        source = sources[0] if sources else None
+        db.execute("INSERT INTO messages(conversation,question,reply,source,sources) VALUES(%s,%s,%s,%s,%s)",
+                   (cid, data.question, reply, source, sources))
         captured = db.execute("SELECT 1 FROM leads WHERE conversation=%s", (cid,)).fetchone()
-        return dict(conversation=cid, answer=reply, source=source, callback=not source and not captured)
+        return dict(conversation=cid, answer=reply, source=source, sources=sources, callback=not source and not captured)
 
 
 @app.post("/lead", dependencies=[Depends(limit)])

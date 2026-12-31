@@ -83,12 +83,12 @@
       const r = await post('/chat',{question,conversation})
       conversation = r.conversation
       p.textContent = r.answer
-      if(r.source){
+      for(const url of r.sources){
         const a = document.createElement('a')
-        a.href = r.source
+        a.href = url
         a.target = '_blank'
         a.rel = 'noopener'
-        a.textContent = 'View source ↗'
+        a.textContent = 'View source · '+(a.pathname.split('/')[1] || 'home')+a.hash.replace('#section-', ' §')+' ↗'
         p.append(a)
       }
       if(r.callback) callback(/[ऀ-ॿ]/.test(question))

@@ -1,4 +1,5 @@
 import {cpSync,mkdirSync,writeFileSync} from 'node:fs'
+import {guide} from './guide.mjs'
 const pages = {
   '':['Home','A little more room to smile.','Pearl Dental is a family dental clinic in Bandra West, Mumbai. Explore treatments, plan a visit or ask Pearl a question.'],
   hours:['Hours','Opening hours','Monday to Friday we open at 9 am and close at 7 pm. Saturday hours are 10 am to 4 pm. We are closed on Sundays and public holidays.|सोमवार से शुक्रवार सुबह 9 से शाम 7 बजे तक और शनिवार सुबह 10 से शाम 4 बजे तक खुले हैं। रविवार और सार्वजनिक छुट्टियों पर बंद हैं।'],
@@ -25,6 +26,7 @@ for(const [k,[label,title,...body]] of Object.entries(pages)){
   ${body.map(t=>{const [en,hi='']=t.split('|');return '<p data-hi="'+hi+'">'+en+'</p>'}).join('')}
   <nav><a class="btn" href="${k?'/':'/services/'}">${k?'← Back home':'Explore services ↗'}</a><button onclick="window.openPearl()">Ask Pearl ✳</button></nav></section>
   <aside><img src="/pearl.svg" alt="Smiling illustrated tooth"></aside></main>
+  <div class="guide">${guide[k].map(([heading,body,...related],i)=>`<article id="section-${i+1}"><h2>${heading}</h2><p>${body}</p><nav>${related.map(link).join('')}</nav></article>`).join('')}</div>
   <footer><strong>Plan your visit</strong><nav>${Object.keys(pages).map(link).join('')}</nav>Fictional clinic · Demo only · <a href="/admin/">Staff dashboard ↗</a></footer>
   <script src="/widget.js" data-api="${api}" data-open="${!k}"></script></html>`)
 }
