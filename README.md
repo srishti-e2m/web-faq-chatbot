@@ -13,18 +13,18 @@ docker compose up -d --build
 Invoke-RestMethod http://localhost:8000/health
 ```
 
-Allow a moment for database startup. Open the [clinic](http://localhost:3000/), [staff dashboard](http://localhost:3000/admin/) or [FastAPI docs](http://localhost:8000/docs). The local code is `local-demo-only`. Use localhost in your browser so the origin matches. Ten fictional pages seed on first startup. Chats and leads appear through interaction. Stop with `docker compose down`. The database volume persists.
+Allow a moment for database startup. Open the [clinic](http://localhost:3000/), [staff dashboard](http://localhost:3000/admin/) or [FastAPI docs](http://localhost:8000/docs). The local code is `local-demo-only`. Links assume the default FRONTEND_PORT=3000. For FRONTEND_PORT=8080 open http://localhost:8080/ and http://localhost:8080/admin/ instead. Use localhost in your browser so the origin matches. Ten fictional pages seed on first startup. Chats and leads appear through interaction. Stop with `docker compose down`. The database volume persists.
 
 ## Enable AI
 
 ```powershell
 if (!(Test-Path .env)) { Copy-Item .env.example .env }
 notepad .env
-docker compose up -d --force-recreate api
+docker compose up -d --build
 docker compose logs --tail 20 api
 ```
 
-Set OPENAI_API_KEY in .env before recreating the API. The dashboard should show text-embedding-3-small. Changing modes triggers reindexing. If startup import fails, retry Crawl site. OpenAI mode uses 512-dimensional embeddings and gpt-4o-mini for grounded passage selection. Without a key, hash-v1 provides deterministic keyword retrieval. Set RECRAWL_HOURS=24 to enable daily checks.
+Set GEMINI_API_KEY in .env before recreating the API. The dashboard should show gemini-embedding-2. Changing modes triggers reindexing. If startup import fails, retry Crawl site. Gemini mode uses 512-dimensional embeddings and gemini-3.1-flash-lite for plain-language answers across multiple sources. Without a key, hash-v2 provides deterministic keyword retrieval. Set RECRAWL_HOURS=24 to enable daily checks.
 
 ## Embed
 
@@ -38,7 +38,7 @@ The widget uses Shadow DOM for style isolation. The demo homepage opens it on wi
 
 ## Test
 
-Use the default local settings, Node 22+ and Google Chrome. Tests add fictional chats and leads and refresh the demo index.
+Use the default key-free .env.example settings, Node 22+ and Google Chrome. Tests add fictional chats and leads and refresh the demo index.
 
 ```powershell
 node tests/smoke.mjs

@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 const site='http://localhost:3000'
 async function api(path,body,admin=false,status=200){
-  const r=await fetch('http://127.0.0.1:8000/'+path,{
+  const r=await fetch('http://127.0.0.1:'+(process.env.BACKEND_PORT || '8000')+'/'+path,{
     headers:{'Content-Type':'application/json',Authorization:admin?'Bearer local-demo-only':''},
     method:body?'POST':'GET',body:body?JSON.stringify(body):undefined})
   const data=await r.json()
@@ -37,4 +37,3 @@ assert.equal(d.pages.find(p=>p.expired).chunks,0)
 assert.ok(d.leads.some(l=>l.conversation===conversation))
 assert.equal(d.chats.find(c=>c.conversation===conversation).turns.length,10)
 console.log('Passed')
-

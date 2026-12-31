@@ -11,17 +11,22 @@ services:
       retries: 30
       timeout: 4s
   web:
-    build: ./frontend
-    ports: ["127.0.0.1:3000:80"]
+    build:
+      context: ./frontend
+      args:
+        SITE_URL: http://localhost:${FRONTEND_PORT:-3000}
+        API_URL: http://localhost:${BACKEND_PORT:-8000}
+    ports: ["127.0.0.1:${FRONTEND_PORT:-3000}:80"]
   api:
     build: ./backend
-    ports: ["127.0.0.1:8000:8000"]
+    ports: ["127.0.0.1:${BACKEND_PORT:-8000}:8000"]
     environment:
       DATABASE_URL: postgresql://postgres:local@db/postgres
-      SITE_URL: http://localhost:3000
+      SITE_URL: http://localhost:${FRONTEND_PORT:-3000}
       CRAWL_ORIGIN: http://web
       ADMIN_TOKEN: ${ADMIN_TOKEN:-local-demo-only}
-      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      GEMINI_MODEL: ${GEMINI_MODEL:-gemini-3.1-flash-lite}
       RECRAWL_HOURS: ${RECRAWL_HOURS:-0}
     depends_on:
       db:
